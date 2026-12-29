@@ -1,4 +1,4 @@
-# The Republic of Letters
+# The Nobel Network
 
 Which writers do Nobel laureates in Literature name in their lectures and banquet speeches?
 

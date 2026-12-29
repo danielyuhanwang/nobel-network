@@ -1,4 +1,4 @@
-"""Networks, themes, similarity and headline statistics -> site/data.js and corpus/stats.json"""
+"""Networks, similarity and headline statistics -> site/data.js and corpus/stats.json"""
 import json, os, re, itertools, collections, urllib.parse, numpy as np, networkx as nx
 from statistics import mean
 os.environ.setdefault('HF_HUB_OFFLINE','1')
@@ -82,22 +82,8 @@ R=np.stack([E[o==i].mean(0) for i in I]); V=R-R.mean(0); V/=np.linalg.norm(V,axi
 ed=simlib.knn(W,5); mem,q=max((simlib.leiden(len(I),ed,1.0,s) for s in range(50)),key=lambda x:x[1])
 order=[c for c,_ in collections.Counter(mem).most_common()]; mem=[order.index(m) for m in mem]
 sid=[ix[D[i]['year'],D[i]['slug']] for i in I]
-# ---- theme scores: mean of best three passages against two wordings of each theme
-from sentence_transformers import SentenceTransformer
-M=SentenceTransformer('all-mpnet-base-v2',device='cpu'); T=json.load(open('data/themes.json')); tn=list(T)
-AV=np.stack([M.encode(T[t],normalize_embeddings=True) for t in tn])
-def score(w): return np.stack([np.sort(E[o==i]@AV[:,w].T,axis=0)[-3:].mean(0) for i in I])
-s0,s1=score(0),score(1); Z=lambda x:(x-x.mean(0))/x.std(0)
-S['theme_wording_agreement']={t:round(float(np.corrcoef(s0[:,j],s1[:,j])[0,1]),2) for j,t in enumerate(tn)}
-TS=Z((Z(s0)+Z(s1))/2); nch=np.log([ (o==i).sum() for i in I])
-S['theme_length_corr']={t:round(float(np.corrcoef(nch,TS[:,j])[0,1]),2) for j,t in enumerate(tn)}
-X_=np.column_stack([np.ones(len(I)),nch]); TS=Z(TS-X_@np.linalg.lstsq(X_,TS,rcond=None)[0]) # longer lectures get more chances at a high best-three score
 yr=np.array([D[i]['year'] for i in I])
-S['theme_trend']={t:[round(float(x),3) for x in spearmanr(yr,TS[:,j])] for j,t in enumerate(tn)}
-TP=[(1901,1959),(1960,1989),(1990,2009),(2010,2026)]
-S['theme_period']={t:[round(float(TS[(yr>=a)&(yr<=b),j].mean()),2) for a,b in TP] for j,t in enumerate(tn)}; S['theme_n']=[int(((yr>=a)&(yr<=b)).sum()) for a,b in TP]
-S['theme_top']={t:[f"{D[I[i]]['year']} {D[I[i]]['slug']} {TS[i,j]:.1f}" for i in np.argsort(-TS[:,j])[:7]] for j,t in enumerate(tn)}
-for r,q_ in enumerate(sid): nodes[q_].update(sc=mem[r],wd=D[I[r]]['words'],th=[round(float(x),2) for x in TS[r]])
+for r,q_ in enumerate(sid): nodes[q_].update(sc=mem[r],wd=D[I[r]]['words'])
 sim=[dict(s=sid[a],t=sid[b],v=round(w,3)) for (a,b),w in ed.items()]
 S['sim']=dict(edges=len(sim),Q=round(q,3),groups=[[f"{D[I[i]]['year']} {D[I[i]]['slug']}" for i in range(len(I)) if mem[i]==c] for c in range(max(mem)+1)])
 # affinities across languages of tradition and at least 20 years
@@ -105,7 +91,7 @@ far=sorted(((float(W[a,b]),a,b) for a,b in itertools.combinations(range(len(I)),
 S['far']=[(round(v,2),*(f"{D[I[i]]['year']} {D[I[i]]['slug']}" for i in (a,b))) for v,a,b in far]
 aff=[dict(s=sid[a],t=sid[b],v=round(v,2)) for v,a,b in far]
 for e in edges: del e['r'] # relationship labels stay in data/, not on the site
-open('site/data.js','w').write('window.DATA='+json.dumps(dict(nodes=list(nodes.values()),edges=edges,sim=sim,aff=aff,themes=tn,stats=S),ensure_ascii=False,separators=(',',':'))+';')
+open('site/data.js','w').write('window.DATA='+json.dumps(dict(nodes=list(nodes.values()),edges=edges,sim=sim,aff=aff),ensure_ascii=False,separators=(',',':'))+';')
 json.dump(S,open('corpus/stats.json','w'),ensure_ascii=False,indent=1)
 if __name__=='__main__':
     for k,v in S.items(): print(k,':',json.dumps(v,ensure_ascii=False),'\n')

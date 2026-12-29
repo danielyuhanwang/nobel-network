@@ -22,7 +22,6 @@ T={
 '19% named non-West since 1990':round(100*sum(N[t]['t'] not in W for _,t in p90)/len(p90))==19,
 'four in five dead':.78<sum((N[t]['d'] or 9999)<=yr[s] for s,t in pr)/len(pr)<.83,
 'only Lagerlöf >3 among women':[n['n'] for n in N.values() if n['g']=='female' and len(by[n['id']])>3]==['Selma Lagerlöf'],
-'only memory trend p<.007':[t for t,v in d['stats']['theme_trend'].items() if v[1]<.05/7]==['Memory and identity'],
 '101 of 123 have a text':(sum(bool(n['h']) for n in la),len(la))==(101,123),
 'no relationship labels published':all('r' not in e for e in E),
 'no summaries published':all('nt' not in e for e in E),

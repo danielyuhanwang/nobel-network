@@ -6,7 +6,7 @@ head=lambda t,cur,desc:f'''<!doctype html>
 <title>{t}</title><meta name="description" content="{desc}">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="brand"><h1><a href="index.html">The Republic of Letters</a></h1></div>
+<header><div class="brand"><h1><a href="index.html">The Nobel Network</a></h1></div>
 <nav aria-label="Pages"><a href="index.html">Map</a><a href="method.html"{' aria-current="page"' if cur=='m' else ''}>Method</a></nav></header>
 <article>
 '''
