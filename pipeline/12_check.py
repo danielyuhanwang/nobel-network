@@ -29,15 +29,20 @@ T={
 'one mutual pair':{frozenset((N[s]['n'],N[t]['n'])) for s,t in pr if (t,s) in set(pr)}=={frozenset(('Aleksandr Solzhenitsyn','Heinrich Böll'))},
 'edges resolve':all(e['s'] in N and e['t'] in N and e['u'].startswith('https://www.nobelprize.org/') for e in E),
 'six similarity groups':{n['sc'] for n in N.values() if 'sc' in n}==set(range(6)),
-'page links resolve':all(h in N for p in('method',) for h in re.findall(r'index\.html#([^"]+)"',open(f'site/{p}.html').read())),
+'page links resolve':all(h in N for p in('method','facts') for h in re.findall(r'index\.html#([^"]+)"',open(f'site/{p}.html').read())),
 }
 # no run of 12+ words from any lecture may appear in what we publish
 docs=json.load(open('corpus/docs.json'));wd=lambda s:re.findall(r"\w+",s.lower())
 src=set()
 for x in docs:
     w=wd(' '.join(x['paras']));src|={tuple(w[i:i+12]) for i in range(len(w)-11)}
-pub=[re.sub('<[^>]+>',' ',unescape(open(f'site/{p}.html').read())) for p in('method',)]
+pub=[re.sub('<[^>]+>',' ',unescape(open(f'site/{p}.html').read())) for p in('method','facts')]
 T['no copied passages']=not any(tuple(w[i:i+12]) in src for w in map(wd,pub) for i in range(len(w)-11))
+import networkx as nx
+fx=re.sub(r'\s+',' ',re.sub('<[^>]+>','',unescape(open('site/facts.html').read())));U=nx.Graph(list(set(pr)));U.add_nodes_from(N);z=lambda f:sum(U.degree(q)==0 for q in N if N[q]['y'] and f(N[q]['h']))
+T['facts page: totals']=f'{len(U)} writers and {U.number_of_edges():,} connections. {len(of)} of the {len(la)} laureates' in fx
+T['facts page: triads']=f'There are {sum(nx.triangles(U).values())//3}.' in fx
+T['facts page: no connections']=(z(lambda h:'L' in h),z(lambda h:h=='S'),z(lambda h:not h))==(2,10,13) and all(s in fx for s in('Toni Morrison and Han Kang have no connections','10 have no connections','13 have no connections'))
 T['no lecture sentences on the site']=not any('qt' in e for e in E)
 for n,v in T.items(): print('ok  ' if v else 'FAIL',n)
 raise SystemExit(not all(T.values()))

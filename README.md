@@ -4,7 +4,7 @@ Which writers do Nobel laureates in Literature name in their lectures and banque
 
 Open `site/index.html` in a browser. It is a static site with no build step, so the `site/` folder can go on GitHub Pages or Vercel as it is.
 
-- `site/` map and method page. `method.html` is written by `pipeline/11_pages.py`; edit it there.
+- `site/` map, methodology and facts pages. `method.html` and `facts.html` are written by `pipeline/11_pages.py`; edit them there.
 - `data/` hand-made tables: which writers each laureate names, how, one-line paraphrases (no longer shown on the site), and Wikidata corrections.
 - `pipeline/` numbered scripts, run in order from this folder. After editing `data/`, run 04, 07, 08, 10, 11 and 12.
 - `pipeline/08_places.py` adds birthplaces for the Map view (Wikidata, with hand corrections in `data/places_overrides.txt`). It reads `site/data.js`, so run 10, then it, then 10 again. `pipeline/08_world.py` makes the outline in `site/world.js` from Natural Earth (public domain).
@@ -13,4 +13,4 @@ Open `site/index.html` in a browser. It is a static site with no build step, so 
 
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     .venv/bin/python pipeline/10_analyze.py
-- `nobel-network.html` is the whole site (map and method) in one file, made by `pipeline/13_standalone.py`. Rerun it after any change to `site/`.
+- `nobel-network.html` is the whole site (map, methodology and facts) in one file, made by `pipeline/13_standalone.py`. Rerun it after any change to `site/`.
