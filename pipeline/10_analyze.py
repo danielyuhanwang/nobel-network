@@ -93,6 +93,7 @@ S['sim']=dict(edges=len(sim),Q=round(q,3),groups=[[f"{D[I[i]]['year']} {D[I[i]][
 # affinities across languages of tradition and at least 20 years
 far=sorted(((float(W[a,b]),a,b) for a,b in itertools.combinations(range(len(I)),2) if abs(yr[a]-yr[b])>=20 and nodes[sid[a]]['t']!=nodes[sid[b]]['t']),reverse=True)[:12]
 S['far']=[(round(v,2),*(f"{D[I[i]]['year']} {D[I[i]]['slug']}" for i in (a,b))) for v,a,b in far]
+json.dump([(sid[a],sid[b],round(float(W[a,b]),4)) for a,b in itertools.combinations(range(len(I)),2)],open('corpus/pairs.json','w'))   # every pair of lectures, for the Facts page
 aff=[dict(s=sid[a],t=sid[b],v=round(v,2)) for v,a,b in far]
 for e in edges: del e['r'] # relationship labels stay in data/, not on the site
 open('site/data.js','w').write('window.DATA='+json.dumps(dict(nodes=list(nodes.values()),edges=edges,sim=sim,aff=aff),ensure_ascii=False,separators=(',',':'))+';')

@@ -38,11 +38,25 @@ for x in docs:
     w=wd(' '.join(x['paras']));src|={tuple(w[i:i+12]) for i in range(len(w)-11)}
 pub=[re.sub('<[^>]+>',' ',unescape(open(f'site/{p}.html').read())) for p in('method','facts')]
 T['no copied passages']=not any(tuple(w[i:i+12]) in src for w in map(wd,pub) for i in range(len(w)-11))
-import networkx as nx
+import networkx as nx,warnings;warnings.filterwarnings('ignore',message='Some eigenvector')
 fx=re.sub(r'\s+',' ',re.sub('<[^>]+>','',unescape(open('site/facts.html').read())));U=nx.Graph(list(set(pr)));U.add_nodes_from(N);z=lambda f:sum(U.degree(q)==0 for q in N if N[q]['y'] and f(N[q]['h']))
 T['facts page: totals']=f'{len(U)} writers and {U.number_of_edges():,} connections. {len(of)} of the {len(la)} laureates' in fx
 T['facts page: triads']=f'There are {sum(nx.triangles(U).values())//3}.' in fx
-T['facts page: no connections']=(z(lambda h:'L' in h),z(lambda h:h=='S'),z(lambda h:not h))==(2,10,13) and all(s in fx for s in('Toni Morrison and Han Kang have no connections','10 have no connections','13 have no connections'))
+FD=json.loads(re.search(r'const D=(\{.*?\}),W=',open('site/facts.html').read())[1]);rk=lambda v,i:{q:x for _,q,x in FD[v][i]['r']}
+SG=nx.Graph([(e['s'],e['t']) for e in d['sim']]);dc={(x['year'],x['slug'],x['kind']):len(' '.join(x['paras']).split()) for x in docs}
+T['facts page: ranked connections and names']=rk('r',0)=={q:str(U.degree(q)) for q in N} and all(int(x)==len(by[q]) for q,x in rk('r',2).items()) and all(int(x)==len(of[q]) for q,x in rk('r',1).items()) and len(rk('r',1))==101
+T['facts page: triads per writer add up']=all(sum(int(x) for x in rk(v,i).values())==sum(nx.triangles(H).values()) for v,i,H in(('r',3,U),('s',1,SG)))
+T['facts page: word counts']=len(rk('r',4))==63 and all(int(x.replace(',',''))==dc[N[q]['y'],N[q]['lk'].split('/')[1],k] for i,k in((4,'lecture'),(5,'speech')) for q,x in rk('r',i).items())
+import igraph as ig
+def cent(H,v,i):
+    n=list(H);g=ig.Graph(n=len(n),edges=[(n.index(a),n.index(b)) for a,b in H.edges()]);bt,ev=g.betweenness(),g.eigenvector_centrality();m=(len(n)-1)*(len(n)-2)/2
+    return all(abs(float(rk(v,i)[q][:-1])-100*bt[j]/m)<.006 and abs(float(rk(v,i+1)[q])-ev[j])<.002 for j,q in enumerate(n))
+T['facts page: centralities agree with igraph']=cent(U,'r',6) and cent(SG,'s',3)
+T['facts page: similarity triads']=f'There are {sum(nx.triangles(SG).values())//3}. The most similar' in fx
+nid=lambda x:B[x]['id']
+T['facts page: distances']=all(f'{x} and {y} are the furthest apart{z}, at {nx.shortest_path_length(U,nid(x),nid(y))} connections' in fx for x,y,z in(('Georg Trakl','Maurice Maeterlinck',''),('Elfriede Jelinek','Maurice Maeterlinck',' of the laureates'))) and nx.diameter(U.subgraph(max(nx.connected_components(U),key=len)))==12 and nx.diameter(SG)==5
+T['facts page: routes are real']=[(len(r),all(U.has_edge(nid(x),nid(y)) for x,y in zip(r,r[1:]))) for r in (m.split(', ') for m in re.findall(r'A shortest route is (.*?)\.(?= [A-Z][a-z]+ )',fx))]==[(13,True),(12,True)]
+T['facts page: regions add up']=[sum(int(re.findall(r'<td class="num">(\d+)',r)[0]) for r in re.search(f'id="regions-{v}".*?</table>',open('site/facts.html').read(),re.S)[0].split('<tr>')[2:]) for v in 'rs']==[123,63]
 T['no lecture sentences on the site']=not any('qt' in e for e in E)
 for n,v in T.items(): print('ok  ' if v else 'FAIL',n)
 raise SystemExit(not all(T.values()))
