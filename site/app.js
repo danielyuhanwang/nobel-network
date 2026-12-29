@@ -1,6 +1,7 @@
 'use strict';
 const D=window.DATA,$=s=>document.querySelector(s),N=new Map(D.nodes.map(n=>[n.id,n]));
-const INK='#1d1916',WINE='#a82040',GOLD='#b08020',GREY='#8b8377',BLUE='#2850b8',IVORY='#f8f3e6';
+const INK='#17120f',WINE='#cc3a2c',GOLD='#17120f',GREY='#a67f5e',BLUE='#2850b8',IVORY='#f4d9bc';
+const SERIF='"Instrument Serif","Iowan Old Style",Georgia,serif',SANS='"Inter Tight","Helvetica Neue",Arial,sans-serif';
 const GC=['#a82040','#b08020','#0098f8','#2850b8','#00b890','#b868b8'];
 const GN=['Group A','Group B','Group C','Group D','Group E','Group F'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -59,20 +60,20 @@ function dimmed(n){const f=st.hover||st.sel;if(f&&adj.has(f)&&n.id!==f&&!adj.get
 function draw(){
   const dpr=devicePixelRatio||1,f=st.hover||st.sel;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   const X=n=>T.applyX(n.x),Y=n=>T.applyY(n.y),z=Math.sqrt(T.k);
-  ctx.lineWidth=1;for(const l of links){const a=l.source,b=l.target,on=f&&(a.id===f||b.id===f);if(f&&adj.has(f)&&!on){ctx.strokeStyle='rgba(94,85,75,.05)'}else ctx.strokeStyle=on||l.far?'rgba(168,32,64,.55)':st.mode==='similarity'?`rgba(94,85,75,${Math.max(.05,l.v*.5)})`:'rgba(94,85,75,.16)';if(l.mutual&&(!f||!adj.has(f)||on))ctx.strokeStyle=BLUE;ctx.lineWidth=l.mutual?2.5:l.far&&!f?2:1;ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke()}
+  ctx.lineWidth=1;for(const l of links){const a=l.source,b=l.target,on=f&&(a.id===f||b.id===f);if(f&&adj.has(f)&&!on){ctx.strokeStyle='rgba(110,70,45,.05)'}else ctx.strokeStyle=on||l.far?'rgba(204,58,44,.6)':st.mode==='similarity'?`rgba(110,70,45,${Math.max(.05,l.v*.5)})`:'rgba(110,70,45,.16)';if(l.mutual&&(!f||!adj.has(f)||on))ctx.strokeStyle=BLUE;ctx.lineWidth=l.mutual?2.5:l.far&&!f?2:1;ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke()}
   const dm=new Map(nodes.map(n=>[n,dimmed(n)]));
   for(const n of nodes){const r=n.r*z,c=st.mode==='references'?colour(n.d):st.mode==='similarity'?GC[n.g]:WINE;ctx.globalAlpha=dm.get(n)?.13:1;ctx.beginPath();ctx.arc(X(n),Y(n),r,0,7);
     const early=st.mode==='references'&&n.d.y&&n.d.y>st.year;ctx.fillStyle=early?IVORY:c;ctx.fill();ctx.lineWidth=early?2:1.5;ctx.strokeStyle=early?c:n.id===st.sel?INK:IVORY;ctx.stroke()}
   ctx.globalAlpha=1;const boxes=[];
-  if(anchors.length){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`600 ${W>760?17:13}px ${getComputedStyle(document.body).fontFamily}`;
+  if(anchors.length){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${W>760?26:19}px ${SERIF}`;
     for(const a of anchors){const mem=nodes.filter(n=>n.g===a.g);let x=T.applyX(a.x),y=T.applyY(a.y);
       if(st.mode==='similarity'){if(!mem.length)continue;x=T.applyX(d3.mean(mem,n=>n.x));y=d3.min(mem,n=>Y(n)-n.r*z)-16}
       const w=ctx.measureText(a.label).width;x=Math.max(w/2+8,Math.min(W-w/2-8,x));y=Math.max(14,y);ctx.lineWidth=5;ctx.strokeStyle=IVORY;ctx.strokeText(a.label,x,y);ctx.fillStyle=INK;ctx.fillText(a.label,x,y);boxes.push([x-w/2,y-10,x+w/2,y+10])}}
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
   const sorted=[...nodes].sort((a,b)=>(b.id===f)-(a.id===f)||dm.get(a)-dm.get(b)||b.r-a.r);let drawn=0;
   for(const n of sorted){if(dm.get(n))break;const big=n.id===f,r=n.r*z,s=big?17:Math.max(12,Math.min(20,9+r*.55)),x=X(n);let y=Y(n)+r+s*.95;if(x<-50||x>W+50||y<0||y>H+20)continue;
-    ctx.font=`${s}px ${getComputedStyle(document.body).fontFamily}`;const t=big?n.d.n:sf(n.d),w=ctx.measureText(t).width,bx=()=>[x-w/2-2,y-s*.8,x+w/2+2,y+s*.25],hit=b=>boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);let b=bx();
-    if(!big&&hit(b)){y=Y(n)-r-s*.35;b=bx();if(hit(b))continue}boxes.push(b);ctx.lineWidth=3.5;ctx.strokeStyle='rgba(248,243,230,.9)';ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=INK;ctx.fillText(t,x,y);if(++drawn>220)break}
+    ctx.font=s>=14?`${s*1.25}px ${SERIF}`:`${s}px ${SANS}`;const t=big?n.d.n:sf(n.d),w=ctx.measureText(t).width,bx=()=>[x-w/2-2,y-s*.8,x+w/2+2,y+s*.25],hit=b=>boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);let b=bx();
+    if(!big&&hit(b)){y=Y(n)-r-s*.35;b=bx();if(hit(b))continue}boxes.push(b);ctx.lineWidth=3.5;ctx.strokeStyle='rgba(244,217,188,.9)';ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=INK;ctx.fillText(t,x,y);if(++drawn>220)break}
 }
 function pick(ev){const [x,y]=d3.pointer(ev,cv),z=Math.sqrt(T.k);let best=null,bd=1e9;for(const n of nodes){const d=Math.hypot(T.applyX(n.x)-x,T.applyY(n.y)-y);if(d<Math.max(n.r*z+4,12)&&d<bd){bd=d;best=n}}return best}
 
@@ -139,3 +140,4 @@ const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(locat
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(N.has(h))select(h)});
 {const b=$('main').getBoundingClientRect();W=b.width;H=b.height}
 st.mode==='list'?setMode('list'):build();size();
+document.fonts&&Promise.all(['20px "Instrument Serif"','12px "Inter Tight"'].map(f=>document.fonts.load(f))).then(size,()=>{});

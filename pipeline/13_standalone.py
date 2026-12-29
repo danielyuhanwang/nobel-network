@@ -2,7 +2,7 @@
 import re
 rd=lambda f:open('site/'+f).read(); js=lambda t:'<script>'+t.replace('</script','<\\/script')+'</script>'
 h=rd('index.html'); art=lambda p:re.search(r'<article>.*?</article>',rd(p+'.html'),re.S)[0]
-h=h.replace('<link rel="stylesheet" href="style.css">','<style>'+rd('style.css')+'\n.page{flex:1;min-height:0;overflow:auto}\nbody.reading :is(.bar,main,#time){display:none}</style>')
+h=h.replace('<link rel="stylesheet" href="style.css">','<style>'+rd('style.css')+'\n.page{flex:1;min-height:0;overflow:auto}\nbody.reading :is(.hero,.bar,main,#time){display:none}</style>')
 h=h.replace('<footer id="time">',f'<div class="page" id="page-method" tabindex="-1" hidden>{art("method")}</div>\n<footer id="time">')
 h=re.sub(r'<script src="([^"]+)"></script>',lambda m:js(rd(m[1])),h)
 nav='''

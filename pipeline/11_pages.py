@@ -4,7 +4,7 @@ A=lambda n,t=None:f'<a href="index.html#{id[n]}">{t or n}</a>'
 head=lambda t,cur,desc:f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{desc}">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><div class="brand"><h1><a href="index.html">The Nobel Network</a></h1></div>
 <nav aria-label="Pages"><a href="method.html"{' aria-current="page"' if cur=='m' else ''}>Methodology</a></nav></header>
