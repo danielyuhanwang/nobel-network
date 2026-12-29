@@ -41,14 +41,14 @@ article{max-width:680px;margin:0 auto;padding:40px 24px 96px;font-size:19px;line
 article h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:0 0 14px;text-wrap:balance}article .stand{font-size:21px;color:var(--soft);font-style:italic;margin:0 0 36px;line-height:1.45}
 article h2{font-size:25px;font-weight:500;margin:44px 0 8px;line-height:1.25}
 article table{font-size:16px}
+#dice{flex:none;display:flex;align-items:center;gap:7px;background:none;border:1px solid var(--ink);border-radius:99px;padding:4px 13px 4px 10px;margin-left:12px;cursor:pointer;white-space:nowrap}#dice:hover{background:var(--ink);color:var(--ivory)}.search{display:flex;align-items:center}.search input{min-width:0}
 /* map view: keep text readable when the land runs beneath it */
 .mapping :is(#side,#legend){background:rgba(244,217,188,.9);border-radius:10px;box-shadow:0 0 0 10px rgba(244,217,188,.9)}
 /* gallery look: small sans interface, very large light serif */
 header{align-items:center;padding:18px 32px 0;flex-wrap:nowrap}
 h1{font-size:15px;font-weight:500;letter-spacing:-.01em}nav a{font-size:14px}
 .hero{font-family:var(--serif);font-size:clamp(28px,min(5.2vw,9.5vh),84px);line-height:.98;letter-spacing:-.025em;text-align:center;text-wrap:balance;max-width:17em;margin:0 auto;padding:18px 24px 16px}
-.hero span{font-family:var(--sans);font-weight:300;font-size:.88em;letter-spacing:-.05em}
-.bar{border:0;justify-content:center;padding:4px 32px 10px;font-size:13px;gap:10px 17px}.tabs{flex:0 0 100%;justify-content:center}.search{flex-basis:230px}#colorby,#region,#side label{white-space:nowrap}#region select{max-width:210px}#laur:has(:disabled){color:var(--soft)}
+.bar{border:0;justify-content:center;padding:4px 32px 10px;font-size:13px;gap:10px 17px}.tabs{flex:0 0 100%;justify-content:center}.search{flex-basis:385px}#colorby,#region,#side label{white-space:nowrap}#region select{max-width:210px}#laur:has(:disabled){color:var(--soft)}
 .tabs{gap:6px}.tabs button{border:1px solid var(--ink);border-radius:99px;margin:0;padding:5px 16px}
 .search input,.bar select{background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:5px 2px}.search input::placeholder{color:var(--soft);opacity:1}
 #hits{border-radius:8px}

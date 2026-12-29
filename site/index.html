@@ -8,13 +8,13 @@
   <div class="brand"><h1><a href="index.html">The Nobel Network</a></h1></div>
   <nav aria-label="Pages"><a href="method.html">Methodology</a></nav>
 </header>
-<p class="hero"><span>Visualizing</span> the <em>Nobel laureates</em> in literature <em>from</em> 1901–2026 <span>through graphs</span></p>
+<p class="hero">Visualizing the Nobel laureates in literature from 1901–2026 through graphs</p>
 <div class="bar">
   <div class="tabs" role="group" aria-label="View">
     <button data-mode="references" aria-pressed="true">References</button><button data-mode="similarity" aria-pressed="false">Similarity</button><button data-mode="map" aria-pressed="false">Map</button><button data-mode="list" aria-pressed="false">All Writers</button>
   </div>
   <label id="colorby">Color by <select id="by"></select></label>
-  <div class="search"><label class="vh" for="q">Search for an author</label><input id="q" type="search" placeholder="Search for an author" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><ul id="hits" role="listbox" hidden></ul></div>
+  <div class="search"><label class="vh" for="q">Search for an author</label><input id="q" type="search" placeholder="Search for an author" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><button id="dice" type="button" title="Open a random writer"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></svg>I’m feeling lucky</button><ul id="hits" role="listbox" hidden></ul></div>
   <label id="region">Region or language <select id="trad"><option value="">All</option></select></label>
 </div>
 <main>

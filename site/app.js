@@ -154,6 +154,11 @@ $('#by').onchange=e=>{st.by=e.target.value;st.group=null;legend();if(!framed)fit
 let timer=null;const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='Play'};
 $('#yr').oninput=e=>{stop();st.year=+e.target.value;refresh()};
 $('#play').onclick=()=>{if(timer)return stop();if(st.year>=2026)st.year=1901;$('#play').textContent='Pause';refresh();const ys=[...new Set(D.edges.map(e=>e.y))].sort((a,b)=>a-b);timer=setInterval(()=>{const y=ys.find(v=>v>st.year);if(!y){st.year=2026;refresh();return stop()}st.year=y;refresh()},700)};
+/* dice: a random writer from whoever the current view and filters can show */
+$('#dice').onclick=()=>{const m=st.mode,citing=new Set(D.edges.filter(vis).map(e=>e.s)),
+  ok=n=>n.id!==st.sel&&(m==='similarity'?n.sc!==undefined&&n.y<=st.year:(kn(n.id)||m==='references'&&citing.has(n.id))&&(!st.lau||n.y)&&(!st.trad||n.t===st.trad)),pool=D.nodes.filter(ok);
+  if(!pool.length)return;hits([]);$('#q').value='';st.group=null;framed=false;select(pool[Math.floor(Math.random()*pool.length)].id);legend();
+  if(!reduce)$('#dice svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})};
 /* search */
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').toLowerCase();let hl=[],hi=-1;
 function hits(a){hl=a;hi=a.length?0:-1;paint()}
