@@ -11,7 +11,7 @@ const SH={'Dante Alighieri':'Dante','Murasaki Shikibu':'Murasaki','Augustine of 
 const sf=n=>{if(SH[n.n]||n.t==='Asian'&&/^(Shi|Cao|Wu|Pu|Luo|Zheng|Sima|Shen) /.test(n.n))return SH[n.n]||n.n;const p=n.n.replace(/ of Hippo$/,'').split(' ');if(p.length<2)return n.n;if(['Mo','Li','Du','Gao','Han','Bai','Lao','Zhang','Lu','Yuan'].includes(p[0]))return n.n;
   for(const w of ['García','Vargas','von','de','Le','du','Martin'])if(p.includes(w)&&p.indexOf(w)>0)return (w==='von'||w==='de')?p[p.length-1]:p.slice(p.indexOf(w)).join(' ');return p[p.length-1]};
 const status=n=>n.y?'laureate':(n.d||9999)>1901?'never':'before';
-const st={mode:'references',year:2026,speech:true,once:false,trad:'',by:'base',group:null,sel:null,hover:null};
+const st={mode:'references',year:2026,speech:true,once:false,lau:false,trad:'',by:'base',group:null,sel:null,hover:null};
 /* colour scheme: [key, colour, label] rows, and the key each writer falls under */
 const scheme=()=>st.by==='year'?[...YN.map((t,i)=>[''+i,YC[i],t]),['none',NONE,'Never won the prize']]:st.by==='region'?Object.keys(RC).map(t=>[t,RC[t],t]):st.mode==='references'?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:GN.map((g,i)=>[''+i,GC[i],g]);
 const keyOf=n=>st.by==='year'?(n.y?''+Math.min(6,Math.floor((n.y-1901)/20)):'none'):st.by==='region'?n.t:st.mode==='references'?status(n):''+n.sc;
@@ -24,17 +24,20 @@ const vis=e=>e.y<=st.year&&(st.speech||e.k==='L');
 function counts(){const m=new Map();for(const e of D.edges)if(vis(e)){if(!m.has(e.t))m.set(e.t,new Set());m.get(e.t).add(e.s)}return m}
 let K=new Map();const kn=id=>K.get(id)?.size||0;
 
+/* circle area is proportional to the number of laureates who name the writer; z is the small dot for none */
+const area=(id,u,z)=>kn(id)?u*Math.sqrt(kn(id)):z;
 function build(){
   K=counts();const old=new Map(nodes.map(n=>[n.id,n]));nodes.forEach(n=>pos.set(st.last+n.id,[n.x,n.y]));
   const same=st.last===st.mode;st.last=st.mode;nodes=[];links=[];anchors=[];
   const mk=(id,r,o={})=>{const p=pos.get(st.mode+id);const n={id,d:N.get(id),r,...o};if(same&&old.has(id)){const q=old.get(id);n.x=q.x;n.y=q.y;n.vx=q.vx;n.vy=q.vy}else if(p){n.x=p[0];n.y=p[1]}nodes.push(n);return n};
   if(st.mode==='references'){
     const min=st.once||K.size<60?1:2,on=new Set(),seen=new Set();
-    for(const e of D.edges)if(vis(e)&&(kn(e.t)>=min||N.get(e.t).y||e.t===st.sel||e.s===st.sel)){on.add(e.s);on.add(e.t);const k=e.s+e.t;if(!seen.has(k)){seen.add(k);links.push({source:e.s,target:e.t,v:1})}}
+    if(st.lau)for(const e of D.edges)if(vis(e))on.add(e.s);
+    for(const e of D.edges)if(vis(e)&&(!st.lau||N.get(e.t).y)&&(kn(e.t)>=min||N.get(e.t).y||e.t===st.sel||e.s===st.sel)){on.add(e.s);on.add(e.t);const k=e.s+e.t;if(!seen.has(k)){seen.add(k);links.push({source:e.s,target:e.t,v:1})}}
     for(const l of links)l.mutual=seen.has(l.target+l.source);links.sort((a,b)=>a.mutual-b.mutual);
-    for(const id of on)mk(id,3+3.1*Math.sqrt(kn(id)));
+    for(const id of on)mk(id,area(id,5.2,2.4));
   }else{
-    const lec=D.nodes.filter(n=>n.sc!==undefined&&n.y<=st.year),r=n=>4+Math.sqrt(n.wd)/9,on=new Set(lec.map(n=>n.id));
+    const lec=D.nodes.filter(n=>n.sc!==undefined&&n.y<=st.year),r=n=>area(n.id,7.5,3.6),on=new Set(lec.map(n=>n.id));
     if(st.mode==='similarity'){
       const gs=GN.map((_,i)=>i);anchors=gs.map(i=>({x:Math.cos(i/6*6.283-2.6)*330,y:Math.sin(i/6*6.283-2.6)*230,label:GN[i],g:i}));
       lec.forEach(n=>mk(n.id,r(n),{g:n.sc}));
@@ -96,23 +99,23 @@ function panel(){
   if(!by.length&&!of.length)h+='<p class="meta">No references in the years and texts shown.</p>';
   p.innerHTML=h;p.hidden=false;p.scrollTop=0;
 }
-function select(id,focus){st.sel=id;st.hover=null;$('#tip').hidden=true;const h=id?'#'+id:' ';try{history.replaceState(null,'',id?h:location.pathname+location.search);}catch{}
+function select(id,focus){if(id&&st.lau&&!N.get(id).y){st.lau=false;framed=false;refresh()}st.sel=id;st.hover=null;$('#tip').hidden=true;const h=id?'#'+id:' ';try{history.replaceState(null,'',id?h:location.pathname+location.search);}catch{}
   if(id&&st.mode==='references'&&!adj.has(id))build();else if(id&&!adj.has(id)&&st.mode!=='list'){setMode('references');}
   panel();if(!framed||W<=760)fit();draw();if(focus&&id)$('#panel h2').focus()}
 function legend(){
-  const L=$('#legend'),has=new Set(nodes.map(n=>keyOf(n.d))),it=st.mode==='list'?[]:scheme().filter(r=>st.by==='base'||has.has(r[0]));if(st.group!==null&&!it.some(r=>r[0]===st.group))st.group=null;
+  const L=$('#legend'),has=new Set(nodes.map(n=>keyOf(n.d))),it=st.mode==='list'?[]:scheme().filter(r=>st.by==='base'&&!st.lau||st.mode==='similarity'&&st.by==='base'||has.has(r[0]));if(st.group!==null&&!it.some(r=>r[0]===st.group))st.group=null;
   L.innerHTML=it.map(([k,c,t])=>`<li><button data-k="${k}" aria-pressed="${st.group===k}"><i style="background:${c}"></i>${t}</button></li>`).join('')+(st.mode==='references'&&nodes.some(n=>n.d.y>st.year)?`<li><i style="border:2px solid ${st.by==='base'?WINE:INK}"></i>Named before winning</li>`:'')+(links.some(l=>l.mutual)?`<li><i class="ln" style="background:${BLUE}"></i>Laureates who name each other</li>`:'');
   $('#caption').textContent=st.mode==='references'?'A line joins a laureate to each writer they name. A larger circle means more laureates name that writer.':
-    st.mode==='similarity'?'Graph of 63 lectures with edges informed by cosine similarity between lectures. A larger circle is a longer lecture. Groups are formed with the Leiden clustering algorithm. Red lines denote the most similar lectures from different regions or languages that are at least twenty years apart.':'';
+    st.mode==='similarity'?'Graph of 63 lectures with edges informed by cosine similarity between lectures. A larger circle means more laureates name that writer. Groups are formed with the Leiden clustering algorithm. Red lines denote the most similar lectures from different regions or languages that are at least twenty years apart.':'';
 }
 function list(){
-  const r=D.nodes.filter(n=>kn(n.id)&&(!st.trad||n.t===st.trad)&&(st.once||kn(n.id)>1)).sort((a,b)=>kn(b.id)-kn(a.id)||a.n.localeCompare(b.n));
+  const r=D.nodes.filter(n=>kn(n.id)&&(!st.lau||n.y)&&(!st.trad||n.t===st.trad)&&(st.once||kn(n.id)>1)).sort((a,b)=>kn(b.id)-kn(a.id)||a.n.localeCompare(b.n));
   $('#list').innerHTML=`<table><thead><tr><th>Writer</th><th class="num">Laureates</th><th class="hidem">Region or language</th><th>Prize</th><th class="hidem">Named by</th></tr></thead><tbody>${r.map(n=>`<tr><td>${btn(n.id)}</td><td class="num">${kn(n.id)}</td><td class="hidem">${n.t}</td><td>${n.y||(status(n)==='never'?'Never':'Died before')}</td><td class="hidem">${[...K.get(n.id)].map(i=>esc(sf(N.get(i)))).join(', ')}</td></tr>`).join('')}</tbody></table>`;
 }
 function ui(){
   $('#yl').textContent=`1901–${st.year}`;$('#yr').value=st.year;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
-  const L=st.mode==='list',R=st.mode==='references';$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=!(L||R);$('#colorby').hidden=L;$('#by').innerHTML=`<option value="base">${R?'Prize status':'Group'}</option><option value="year">Year of prize</option><option value="region">Region or language</option>`;$('#by').value=st.by;legend();if(L)list();if(st.sel)panel();
+  const L=st.mode==='list',R=st.mode==='references';$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=!(L||R);$('#colorby').hidden=L;{const c=$('#lau'),S=st.mode==='similarity';c.checked=S||st.lau;c.disabled=S;$('#laur').title=S?'Every lecture here is by a laureate':''}$('#by').innerHTML=`<option value="base">${R?'Prize status':'Group'}</option><option value="year">Year of prize</option><option value="region">Region or language</option>`;$('#by').value=st.by;legend();if(L)list();if(st.sel)panel();
 }
 function setMode(m){st.mode=m;st.group=null;if(m==='list'){sim?.stop();K=counts();ui()}else build()}
 const refresh=()=>st.mode==='list'?(K=counts(),ui()):build();
@@ -121,13 +124,14 @@ const refresh=()=>st.mode==='list'?(K=counts(),ui()):build();
 function size(){const b=$('main').getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;if(!framed)fit();draw()}
 d3.select(cv).call(zoom).on('dblclick.zoom',null);
 cv.addEventListener('pointermove',e=>{if(e.buttons)return;const n=pick(e),t=$('#tip');cv.style.cursor=n?'pointer':'grab';if((n?.id||null)!==st.hover){st.hover=n?.id||null;draw()}
-  if(n){const k=kn(n.id);t.textContent=n.d.n+(st.mode==='references'?(k?`, named by ${plural(k,'laureate')}`:n.d.y?`, laureate ${n.d.y}`:''):`, ${n.d.y}`);t.hidden=false;const [x,y]=d3.pointer(e,cv);t.style.left=Math.min(x+14,W-t.offsetWidth-6)+'px';t.style.top=Math.max(4,y-34)+'px'}else t.hidden=true});
+  if(n){const k=kn(n.id);t.textContent=n.d.n+(st.mode==='references'?(k?`, named by ${plural(k,'laureate')}`:n.d.y?`, laureate ${n.d.y}`:''):`, ${n.d.y}${k?`, named by ${plural(k,'laureate')}`:''}`);t.hidden=false;const [x,y]=d3.pointer(e,cv);t.style.left=Math.min(x+14,W-t.offsetWidth-6)+'px';t.style.top=Math.max(4,y-34)+'px'}else t.hidden=true});
 cv.addEventListener('pointerleave',()=>{st.hover=null;$('#tip').hidden=true;draw()});
 cv.addEventListener('click',e=>{const n=pick(e);select(n?n.id:null)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){if(b.closest('#hits'))$('#q').value='';select(b.dataset.id,true)}else if(e.target.closest('.close'))select(null);else if(e.target.closest('.tabs button'))setMode(e.target.closest('button').dataset.mode);
   else if(e.target.closest('#legend button')){const v=e.target.closest('button').dataset.k;st.group=st.group===v?null:v;legend();draw()}if(!e.target.closest('.search'))hits([])});
 $('#speech').onchange=e=>{st.speech=e.target.checked;refresh()};$('#once').onchange=e=>{st.once=e.target.checked;framed=false;refresh()};
 $('#trad').innerHTML+=[...new Set(D.nodes.map(n=>n.t))].sort().map(t=>`<option>${t}</option>`).join('');$('#trad').onchange=e=>{st.trad=e.target.value;st.mode==='list'?list():draw()};
+$('#lau').onchange=e=>{st.lau=e.target.checked;st.group=null;framed=false;if(st.lau&&st.sel&&!N.get(st.sel).y)select(null);refresh()};
 $('#by').onchange=e=>{st.by=e.target.value;st.group=null;legend();if(!framed)fit();draw()};
 let timer=null;const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='Play'};
 $('#yr').oninput=e=>{stop();st.year=+e.target.value;refresh()};
