@@ -56,9 +56,9 @@ function build(){
   ui();
 }
 function tick(){if(!framed)fit();draw()}
-function fit(){ if(!nodes.length||!W)return;const pw=!$('#panel').hidden&&W>760?400:0,m=W>760?70:30,top=W>760?20:$('#panel').hidden?$('#caption').offsetHeight+16:16,F=W<=760&&!$('#panel').hidden&&adj.has(st.sel)?nodes.filter(n=>n.id===st.sel||adj.get(st.sel).has(n.id)):nodes,an=F===nodes?anchors:[],
+function fit(){ if(!nodes.length||!W)return;const pw=!$('#panel').hidden&&W>760?400:0,m=W>760?70:30,lp=W>760&&W-pw<1250?230:0,top=W>760?20:$('#panel').hidden?$('#side').offsetHeight+16:16,F=W<=760&&!$('#panel').hidden&&adj.has(st.sel)?nodes.filter(n=>n.id===st.sel||adj.get(st.sel).has(n.id)):nodes,an=F===nodes?anchors:[],
   xs=F.map(n=>n.x).concat(an.map(a=>a.x)),ys=F.map(n=>n.y).concat(an.map(a=>a.y*1.3)),bot=W>760?40:$('#panel').hidden?$('#legend').offsetHeight+24:H*.62+16,a=d3.min(xs),b=d3.max(xs),c=d3.min(ys),d=d3.max(ys),
-  k=Math.min((W-pw-2*m)/(b-a||1),Math.max(40,H-top-bot-20)/(d-c||1),1.6);T=d3.zoomIdentity.translate((W-pw)/2-k*(a+b)/2,top+(H-top-bot)/2-k*(c+d)/2).scale(k);cv.__zoom=T}
+  k=Math.min((W-pw-lp-2*m)/(b-a||1),Math.max(40,H-top-bot-20)/(d-c||1),1.6);T=d3.zoomIdentity.translate(lp+(W-pw-lp)/2-k*(a+b)/2,top+(H-top-bot)/2-k*(c+d)/2).scale(k);cv.__zoom=T}
 const zoom=d3.zoom().scaleExtent([.15,8]).on('zoom',e=>{T=e.transform;if(e.sourceEvent)framed=true;draw()});
 
 /* ---------- drawing */
@@ -115,7 +115,7 @@ function list(){
 function ui(){
   $('#yl').textContent=`1901–${st.year}`;$('#yr').value=st.year;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
-  const L=st.mode==='list',R=st.mode==='references';$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=!(L||R);$('#colorby').hidden=L;{const c=$('#lau'),S=st.mode==='similarity';c.checked=S||st.lau;c.disabled=S;$('#laur').title=S?'Every lecture here is by a laureate':''}$('#by').innerHTML=`<option value="base">${R?'Prize status':'Group'}</option><option value="year">Year of prize</option><option value="region">Region or language</option>`;$('#by').value=st.by;legend();if(L)list();if(st.sel)panel();
+  const L=st.mode==='list',R=st.mode==='references';$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=$('#region').hidden=!(L||R);$('main').classList.toggle('listing',L);$('#colorby').hidden=L;{const c=$('#lau'),S=st.mode==='similarity';c.checked=S||st.lau;c.disabled=S;$('#laur').title=S?'Every lecture here is by a laureate':''}$('#by').innerHTML=`<option value="base">${R?'Prize status':'Group'}</option><option value="year">Year of prize</option><option value="region">Region or language</option>`;$('#by').value=st.by;legend();if(L)list();if(st.sel)panel();
 }
 function setMode(m){st.mode=m;st.group=null;if(m==='list'){sim?.stop();K=counts();ui()}else build()}
 const refresh=()=>st.mode==='list'?(K=counts(),ui()):build();
