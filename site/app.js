@@ -9,13 +9,13 @@ const sf=n=>{if(SH[n.n]||n.t==='Asian'&&/^(Shi|Cao|Wu|Pu|Luo|Zheng|Sima|Shen) /.
   for(const w of ['García','Vargas','von','de','Le','du','Martin'])if(p.includes(w)&&p.indexOf(w)>0)return (w==='von'||w==='de')?p[p.length-1]:p.slice(p.indexOf(w)).join(' ');return p[p.length-1]};
 const status=n=>n.y?'laureate':(n.d||9999)>1901?'never':'before';
 const colour=n=>({laureate:WINE,never:GOLD,before:GREY})[status(n)];
-const st={mode:'references',year:2026,win:false,speech:true,once:false,trad:'',group:null,sel:null,hover:null};
+const st={mode:'references',year:2026,speech:true,once:false,trad:'',group:null,sel:null,hover:null};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=$('#c'),ctx=cv.getContext('2d');let W=0,H=0,T=d3.zoomIdentity,nodes=[],links=[],sim=null,adj=new Map(),anchors=[],framed=false;
 const pos=new Map();
 
 /* ---------- which references are visible */
-const vis=e=>e.y<=st.year&&(!st.win||e.y>st.year-20)&&(st.speech||e.k==='L');
+const vis=e=>e.y<=st.year&&(st.speech||e.k==='L');
 function counts(){const m=new Map();for(const e of D.edges)if(vis(e)){if(!m.has(e.t))m.set(e.t,new Set());m.get(e.t).add(e.s)}return m}
 let K=new Map();const kn=id=>K.get(id)?.size||0;
 
@@ -29,7 +29,7 @@ function build(){
     for(const l of links)l.mutual=seen.has(l.target+l.source);links.sort((a,b)=>a.mutual-b.mutual);
     for(const id of on)mk(id,3+3.1*Math.sqrt(kn(id)));
   }else{
-    const lec=D.nodes.filter(n=>n.sc!==undefined&&n.y<=st.year&&(!st.win||n.y>st.year-20)),r=n=>4+Math.sqrt(n.wd)/9,on=new Set(lec.map(n=>n.id));
+    const lec=D.nodes.filter(n=>n.sc!==undefined&&n.y<=st.year),r=n=>4+Math.sqrt(n.wd)/9,on=new Set(lec.map(n=>n.id));
     if(st.mode==='similarity'){
       const gs=GN.map((_,i)=>i);anchors=gs.map(i=>({x:Math.cos(i/6*6.283-2.6)*330,y:Math.sin(i/6*6.283-2.6)*230,label:GN[i],g:i}));
       lec.forEach(n=>mk(n.id,r(n),{g:n.sc}));
@@ -105,7 +105,7 @@ function list(){
   $('#list').innerHTML=`<table><thead><tr><th>Writer</th><th class="num">Laureates</th><th class="hidem">Tradition</th><th>Prize</th><th class="hidem">Named by</th></tr></thead><tbody>${r.map(n=>`<tr><td>${btn(n.id)}</td><td class="num">${kn(n.id)}</td><td class="hidem">${n.t}</td><td>${n.y||(status(n)==='never'?'Never':'Died before')}</td><td class="hidem">${[...K.get(n.id)].map(i=>esc(sf(N.get(i)))).join(', ')}</td></tr>`).join('')}</tbody></table>`;
 }
 function ui(){
-  $('#yl').textContent=st.win?`${Math.max(1901,st.year-19)}–${st.year}`:`1901–${st.year}`;$('#yr').value=st.year;
+  $('#yl').textContent=`1901–${st.year}`;$('#yr').value=st.year;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
   const L=st.mode==='list',R=st.mode==='references';$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=!(L||R);legend();if(L)list();if(st.sel)panel();
 }
@@ -121,7 +121,7 @@ cv.addEventListener('pointerleave',()=>{st.hover=null;$('#tip').hidden=true;draw
 cv.addEventListener('click',e=>{const n=pick(e);select(n?n.id:null)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){if(b.closest('#hits'))$('#q').value='';select(b.dataset.id,true)}else if(e.target.closest('.close'))select(null);else if(e.target.closest('.tabs button'))setMode(e.target.closest('button').dataset.mode);
   else if(e.target.closest('#legend button')){const k=e.target.closest('button').dataset.k,v=st.mode==='references'?k:+k;st.group=st.group===v?null:v;legend();draw()}if(!e.target.closest('.search'))hits([])});
-$('#speech').onchange=e=>{st.speech=e.target.checked;refresh()};$('#once').onchange=e=>{st.once=e.target.checked;framed=false;refresh()};$('#win').onchange=e=>{st.win=e.target.checked;refresh()};
+$('#speech').onchange=e=>{st.speech=e.target.checked;refresh()};$('#once').onchange=e=>{st.once=e.target.checked;framed=false;refresh()};
 $('#trad').innerHTML+=[...new Set(D.nodes.map(n=>n.t))].sort().map(t=>`<option>${t}</option>`).join('');$('#trad').onchange=e=>{st.trad=e.target.value;st.mode==='list'?list():draw()};
 let timer=null;const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='Play'};
 $('#yr').oninput=e=>{stop();st.year=+e.target.value;refresh()};

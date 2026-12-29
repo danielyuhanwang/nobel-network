@@ -33,7 +33,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action
 .link{background:none;border:0;padding:0;color:var(--wine);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 blockquote{margin:6px 0 4px;padding-left:12px;border-left:2px solid var(--gold);font-style:italic}
 #time{display:flex;align-items:center;gap:16px;padding:10px 24px;border-top:1px solid var(--rule);font-size:15px}#time input[type=range]{flex:1;min-width:80px}#time output{font-variant-numeric:tabular-nums;min-width:88px}
-#play{background:none;border:1px solid var(--ink);padding:3px 14px;cursor:pointer;min-width:72px}#time label{white-space:nowrap}
+#play{background:none;border:1px solid var(--ink);padding:3px 14px;cursor:pointer;min-width:72px}
 #list{position:absolute;inset:0;overflow:auto;padding:16px 24px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{font-weight:600;text-align:left;border-bottom:1px solid var(--ink)}#list th{position:sticky;top:-16px;background:var(--ivory)}td,th{padding:6px 16px 6px 0;vertical-align:top}td{border-bottom:1px solid var(--rule)}.num{text-align:right;font-variant-numeric:tabular-nums}
 /* reading pages */
