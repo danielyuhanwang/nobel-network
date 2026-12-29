@@ -38,9 +38,6 @@ for x in docs:
     w=wd(' '.join(x['paras']));src|={tuple(w[i:i+12]) for i in range(len(w)-11)}
 pub=[re.sub('<[^>]+>',' ',unescape(open(f'site/{p}.html').read())) for p in('method',)]
 T['no copied passages']=not any(tuple(w[i:i+12]) in src for w in map(wd,pub) for i in range(len(w)-11))
-import sys;sys.path.insert(0,'pipeline');import sentences as SN
-nz=lambda s:re.sub(r'\s+',' ',s)
-T['quotes only from texts marked expired']=all(SN.quotable(e['u']) for e in E if 'qt' in e)
-T['every quote is verbatim on its page']=all(nz(e['qt']).strip('… ').strip() in SN.page(e['u'])[0] for e in E if 'qt' in e)
+T['no lecture sentences on the site']=not any('qt' in e for e in E)
 for n,v in T.items(): print('ok  ' if v else 'FAIL',n)
 raise SystemExit(not all(T.values()))

@@ -20,7 +20,6 @@ for l in Lq: ix[l['year'],l['slug']]=l['qid']
 edges=[]
 for o in out:
     k=o['kind'][0].upper(); e=dict(s=ix[o['year'],o['slug']],t=nid(o['author']),y=o['year'],k=k,r=o['rel'],w=len(o['paras']),u=o['url'],f=o['frag'])
-    if o['quote']: e['qt']=o['quote']
     edges.append(e)
 assert all((nodes[e['t']]['y'] is not None)==bool(A[o['author']]['laureate']) for e,o in zip(edges,out)), 'laureate merge'
 # ---- coverage
@@ -40,7 +39,7 @@ bt=nx.betweenness_centrality(G)
 refd=collections.defaultdict(set)
 for e in edges: refd[e['t']].add(e['s'])
 for q,n in nodes.items(): n['k']=len(refd.get(q,())); n['bt']=round(bt.get(q,0),4)
-S={}; S['quoted']=sum('qt' in e for e in edges); S['exact']=sum(o['exact'] for o in out)
+S={}; S['exact']=sum(o['exact'] for o in out)
 S['counts']=dict(refs=len(edges),authors=len(refd),laureates=len(Lq),citing=len({e['s'] for e in edges}),pairs=len({(e['s'],e['t']) for e in edges}),lectures=sum(d[2]=='lecture' for d in docs),speeches=sum(d[2]=='speech' for d in docs),once=sum(len(v)==1 for v in refd.values()),mod=round(best.modularity,3))
 # Rank by traditions reached
 S['bridges']=[(nodes[q]['n'],len(v),len({nodes[s]['t'] for s in v}),nodes[q]['bt'],bool(nodes[q]['y'])) for q,v in sorted(refd.items(),key=lambda x:(-len({nodes[s]['t'] for s in x[1]}),-nodes[x[0]]['bt']))[:16]]
