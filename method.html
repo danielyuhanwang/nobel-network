@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method</title><meta name="description" content="How the map was made.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><h1><a href="index.html">The Republic of Letters</a></h1></div>
+<nav aria-label="Pages"><a href="index.html">Map</a><a href="method.html" aria-current="page">Method</a></nav></header>
+<article>
+<h1>Method</h1>
+<p>Visualizations are created from speeches and lectures taken from the Nobel Prize website, which includes transcriptions for 101 out of 123 winners in literature. Any writer’s name in a lecture or banquet speech at least once was considered a mention. A line connects a laureate to each writer named. Blue lines indicate laureates who have named one another.</p>
+<p>The Similarity network was built through comparing cosine similarity of text embeddings (all-mpnet-base-v2) on the Nobel lectures. Then, groupings were conducted through the Leiden community detection algorithm that analyzed a network linking each lecture with its five most similar lectures.</p>
+</article>
+</body></html>
