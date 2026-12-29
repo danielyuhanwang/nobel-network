@@ -105,16 +105,18 @@ function pick(ev){const [x,y]=d3.pointer(ev,cv),z=mapScale(),m=st.mode==='map'?5
 /* ---------- panels */
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`,btn=id=>`<button class="link" data-id="${id}">${esc(N.get(id).n)}</button>`;
 const deep=e=>esc(e.u+'#:~:text='+e.f);
-const refLi=(e,who)=>`<li>${btn(who)}, ${e.y} (${e.k==='L'?'lecture':'banquet speech'}) — <a href="${deep(e)}" target="_blank" rel="noopener">Read the sentence in the original</a></li>`;
+/* one line per person; the year and text link to the sentence */
+const refs=(E,k)=>{const g=d3.group(E,e=>e[k]),a=(e,t)=>`<a href="${deep(e)}" target="_blank" rel="noopener">${t}</a>`,w=e=>e.k==='L'?'lecture':'banquet speech';
+  return `<ul class="refs">${[...g].map(([id,v])=>`<li>${btn(id)}, ${v.length===1?a(v[0],v[0].y+' '+w(v[0])):v[0].y+' '+v.sort((x,y)=>x.k<y.k?-1:1).map(e=>a(e,w(e))).join(' and ')}</li>`).join('')}</ul>`};
 function panel(){
   const p=$('#panel'),n=N.get(st.sel);if(!n){p.hidden=true;return}
-  const life=n.b?`${n.b<0?-n.b+' BC':n.b}–${n.d?(n.d<0?-n.d+' BC':n.d):''}`:'',by=D.edges.filter(e=>e.t===n.id&&vis(e)).sort((a,b)=>a.y-b.y),of=D.edges.filter(e=>e.s===n.id&&vis(e)).sort((a,b)=>N.get(a.t).n.localeCompare(N.get(b.t).n)),who=new Set(by.map(e=>e.s)).size;
-  let h=`<button class="close" aria-label="Close">×</button><h2 tabindex="-1">${esc(n.n)}</h2><p class="meta">${[life,n.t,st.mode==='map'&&n.p?(n.pa?'Placed in '+esc(n.p)+', exact birthplace uncertain':'Born in '+esc(n.p)):''].filter(Boolean).join(' · ')}</p>`;
-  h+=`<p>${n.y?`Nobel Prize in Literature, <a href="${esc(n.u)}" target="_blank" rel="noopener">${n.y}</a>. ${n.h.includes('L')?'Gave a lecture.':n.h?'No lecture on record, only a banquet speech.':'No lecture or usable speech on record.'}`:status(n)==='never'?'Alive after the prize began in 1901, but never received it.':'Died before the prize existed.'}</p>`;
+  const yr=y=>y<0?-y+' BC':y,place=st.mode==='map'&&n.p?esc(n.p):'',life=!n.b?'':n.d?`${yr(n.b)}–${yr(n.d)}`:`born ${yr(n.b)}`,by=D.edges.filter(e=>e.t===n.id&&vis(e)).sort((a,b)=>a.y-b.y),of=D.edges.filter(e=>e.s===n.id&&vis(e)).sort((a,b)=>N.get(a.t).n.localeCompare(N.get(b.t).n));
+  let h=`<button class="close" aria-label="Close">×</button><h2 tabindex="-1">${esc(n.n)}</h2><p>${[n.t,life].filter(Boolean).join(', ')}${place&&!n.pa&&n.b&&!n.d?` in ${place}.`:'.'}${place&&(n.pa||!n.b||n.d)?n.pa?` Birthplace uncertain, placed in ${place}.`:` Born in ${place}.`:''}<br>`;
+  h+=`${n.y?`Won the Nobel Prize in <a href="${esc(n.u)}" target="_blank" rel="noopener">${n.y}</a>.${n.h?'':' No lecture or speech available.'}`:status(n)==='never'?'Never won the Nobel Prize.':'Died before the first prize in 1901.'}</p>`;
   if(n.sc!==undefined&&!people()){const s=D.sim.filter(e=>e.s===n.id||e.t===n.id).sort((a,b)=>b.v-a.v).slice(0,5);h+=`<h3>Most similar lectures</h3><ul class="refs">${s.map(e=>{const q=e.s===n.id?e.t:e.s;return `<li>${btn(q)}, ${N.get(q).y}</li>`}).join('')}</ul>`}
-  if(by.length)h+=`<h3>Named by ${plural(who,'laureate')}</h3><ul class="refs">${by.map(e=>refLi(e,e.s)).join('')}</ul>`;
-  if(of.length)h+=`<h3>Names ${plural(new Set(of.map(e=>e.t)).size,'writer')}</h3><ul class="refs">${of.map(e=>refLi(e,e.t)).join('')}</ul>`;
-  if(!by.length&&!of.length)h+='<p class="meta">No references in the years and texts shown.</p>';
+  if(by.length)h+=`<h3>Named by</h3>${refs(by,'s')}`;
+  if(of.length)h+=`<h3>Names</h3>${refs(of,'t')}`;
+  if(!by.length&&!of.length)h+='<p>No references in the years and texts shown.</p>';
   p.innerHTML=h;p.hidden=false;p.scrollTop=0;
 }
 function select(id,focus){if(id&&st.lau&&!N.get(id).y){st.lau=false;framed=false;refresh()}st.sel=id;st.hover=null;$('#tip').hidden=true;const h=id?'#'+id:' ';try{history.replaceState(null,'',id?h:location.pathname+location.search);}catch{}

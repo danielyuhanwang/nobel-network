@@ -12,9 +12,11 @@ nodes,ix={}, {}
 q2l={l['qid']:l for l in Lq}
 for l in Lq:
     nodes[l['qid']]=dict(id=l['qid'],n=l['name'],b=l['born'],d=l['died'],t=l['trad'],g=l['gender'],y=l['year'],u=l['facts'],r='literary',lk=key(l['year'],l['slug']))
+DATES={'Cao Xueqin':(1715,1763),'Brothers Grimm':(1785,1863)}   # Wikidata gives no single date; both died before 1901
 def nid(a):
     x=A[a]; q=x['qid'] or 'x:'+a
     if q not in nodes: nodes[q]=dict(id=q,n=a,b=x['born'],d=x['died'],t=x['trad'],g=x['gender'],y=None,r=x['role'])
+    if a in DATES: nodes[q]['b'],nodes[q]['d']=DATES[a]
     return q
 for l in Lq: ix[l['year'],l['slug']]=l['qid']
 edges=[]
