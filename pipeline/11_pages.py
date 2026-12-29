@@ -7,11 +7,11 @@ head=lambda t,cur,desc:f'''<!doctype html>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><div class="brand"><h1><a href="index.html">The Nobel Network</a></h1></div>
-<nav aria-label="Pages"><a href="method.html"{' aria-current="page"' if cur=='m' else ''}>Method</a></nav></header>
+<nav aria-label="Pages"><a href="method.html"{' aria-current="page"' if cur=='m' else ''}>Methodology</a></nav></header>
 <article>
 '''
 foot='\n</article>\n</body></html>\n'
-method=head("Method",'m',"How the map was made.")+"""<h1>Method</h1>
+method=head("Methodology",'m',"How the map was made.")+"""<h1>Methodology</h1>
 <p>Visualizations are created from speeches and lectures taken from the Nobel Prize website, which includes transcriptions for 101 out of 123 winners in literature. Any writer’s name in a lecture or banquet speech at least once was considered a mention. A line connects a laureate to each writer named. Blue lines indicate laureates who have named one another.</p>
 <p>The Similarity network was built through comparing cosine similarity of text embeddings (all-mpnet-base-v2) on the Nobel lectures. Then, groupings were conducted through the Leiden community detection algorithm that analyzed a network linking each lecture with its five most similar lectures.</p>"""+foot
 open('site/method.html','w').write(method)
