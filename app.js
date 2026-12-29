@@ -170,12 +170,18 @@ $('#dice').onclick=()=>{const m=st.mode,citing=new Set(D.edges.filter(vis).map(e
   ok=n=>n.id!==st.sel&&(m==='similarity'?n.sc!==undefined&&n.y<=st.year:(kn(n.id)||m==='references'&&citing.has(n.id))&&(!st.lau||n.y)&&(!st.trad||n.t===st.trad)),pool=D.nodes.filter(ok);
   if(!pool.length)return;hits([]);$('#q').value='';st.group=null;framed=false;select(pool[Math.floor(Math.random()*pool.length)].id);legend();
   if(!reduce)$('#dice svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})};
+/* a small dip and spring when a button is pressed or the mouse moves onto it */
+const pop=b=>{if(reduce)return;const h='inset 0 2px 4px rgba(23,18,15,.38),inset 0 -1px 0 rgba(255,255,255,.45)',o='0 2px 3px rgba(23,18,15,.22),inset 0 0 0 transparent';
+  b.animate([{transform:'translateY(2px) scale(.96)',boxShadow:h},{transform:'translateY(2px) scale(.96)',boxShadow:h,offset:.25},{transform:'translateY(-1.5px) scale(1.03)',boxShadow:o,offset:.6},{transform:'none',boxShadow:'0 0 0 transparent,inset 0 0 0 transparent'}],{duration:380,easing:'ease-out'})};
+document.querySelectorAll('.tabs button,#play,#dice').forEach(b=>{b.addEventListener('click',()=>pop(b),true);b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!(e.timeStamp-b.popped<600)){b.popped=e.timeStamp;pop(b)}})});   // the gap stops a loop at the button's edge
 /* search */
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').toLowerCase();let hl=[],hi=-1;
-function hits(a){hl=a;hi=a.length?0:-1;paint()}
-function paint(){const u=$('#hits'),tot=n=>n.k;u.hidden=!hl.length;$('#q').setAttribute('aria-expanded',!!hl.length);u.innerHTML=hl.map((n,i)=>`<li role="option" id="h${i}" aria-selected="${i===hi}" data-id="${n.id}">${esc(n.n)}<small>${n.k?`named by ${tot(n)}`:'laureate '+n.y}</small></li>`).join('');hi>=0?$('#q').setAttribute('aria-activedescendant','h'+hi):$('#q').removeAttribute('aria-activedescendant')}
-$('#q').oninput=e=>{const q=fold(e.target.value.trim());hits(q?D.nodes.filter(n=>fold(n.n).includes(q)).sort((a,b)=>b.k-a.k).slice(0,12):[])};
-$('#q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(hl.length){hi=(hi+(e.key==='ArrowDown'?1:-1)+hl.length)%hl.length;paint()}}else if(e.key==='Enter'&&hl[hi]){const id=hl[hi].id;hits([]);e.target.value='';select(id,true)}else if(e.key==='Escape')hits([])};
+function hits(a,first=0){hl=a;hi=a.length?first:-1;paint();if(a.length&&!first)$('#hits').scrollTop=0}
+/* the whole list, A to Z, until something is typed */
+const ALL=[...D.nodes].sort((a,b)=>a.n.localeCompare(b.n)),open=()=>{const q=fold($('#q').value.trim());q?hits(D.nodes.filter(n=>fold(n.n).includes(q)).sort((a,b)=>b.k-a.k)):hits(ALL,-1)};
+function paint(){const u=$('#hits');u.hidden=!hl.length;$('#q').setAttribute('aria-expanded',!!hl.length);u.innerHTML=hl.map((n,i)=>`<li role="option" id="h${i}" aria-selected="${i===hi}" data-id="${n.id}">${esc(n.n)}</li>`).join('');hi>=0?$('#q').setAttribute('aria-activedescendant','h'+hi):$('#q').removeAttribute('aria-activedescendant')}
+$('#q').oninput=open;$('#q').onclick=()=>hl.length&&!$('#q').value?hits([]):open();$('#q').onblur=()=>hits([]);$('#hits').onmousedown=e=>e.preventDefault();
+$('#q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(hl.length){hi=hi<0?(e.key==='ArrowDown'?0:hl.length-1):(hi+(e.key==='ArrowDown'?1:-1)+hl.length)%hl.length;paint();$('#h'+hi).scrollIntoView({block:'nearest'})}else open()}else if(e.key==='Enter'&&hl[hi]){const id=hl[hi].id;hits([]);e.target.value='';select(id,true)}else if(e.key==='Escape')hits([])};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sel&&e.target.id!=='q')select(null)});
 addEventListener('resize',size);
 /* start */
