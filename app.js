@@ -1,5 +1,4 @@
 'use strict';
-const D=window.DATA,$=s=>document.querySelector(s),N=new Map(D.nodes.map(n=>[n.id,n]));
 const INK='#17120f',WINE='#cc3a2c',GOLD='#17120f',GREY='#a67f5e',BLUE='#2850b8',IVORY='#f4d9bc';
 const SERIF='"Instrument Serif","Iowan Old Style",Georgia,serif',SANS='"Inter Tight","Helvetica Neue",Arial,sans-serif';
 /* lines of the selected writer: to those they name, from those who name them */
@@ -8,11 +7,9 @@ const GC=['#a82040','#b08020','#0098f8','#2850b8','#00b890','#b868b8'];
 const YC=['#e39a1f','#dd6b2a','#c93a3f','#a02466','#6f2480','#432777','#17184d'],YN=['1901–1920','1921–1940','1941–1960','1961–1980','1981–2000','2001–2020','2021–2026'],NONE='#a08c7a';
 const RC={'African & Middle Eastern':'#440000','Asian':'#0099ff','British & Irish':'#0000cc','Classical antiquity':'#660088','French':'#bb0055','German-language':'#001155','Latin American & Caribbean':'#dd55cc','Nordic':'#116688','North American':'#ff4400','Russian & East European':'#8822ff','Southern European':'#005500','Other':NONE};
 const GN=['Group A','Group B','Group C','Group D','Group E','Group F'];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SH={'Dante Alighieri':'Dante','Murasaki Shikibu':'Murasaki','Augustine of Hippo':'Augustine','Thomas Aquinas':'Aquinas','Inca Garcilaso de la Vega':'Inca Garcilaso','Lady Gregory':'Lady Gregory'};
 const sf=n=>{if(SH[n.n]||n.t==='Asian'&&/^(Shi|Cao|Wu|Pu|Luo|Zheng|Sima|Shen) /.test(n.n))return SH[n.n]||n.n;const p=n.n.replace(/ of Hippo$/,'').split(' ');if(p.length<2)return n.n;if(['Mo','Li','Du','Gao','Han','Bai','Lao','Zhang','Lu','Yuan'].includes(p[0]))return n.n;
   for(const w of ['García','Vargas','von','de','Le','du','Martin'])if(p.includes(w)&&p.indexOf(w)>0)return (w==='von'||w==='de')?p[p.length-1]:p.slice(p.indexOf(w)).join(' ');return p[p.length-1]};
-const status=n=>n.y?'laureate':(n.d||9999)>1901?'never':'before';
 const st={mode:'references',year:2026,speech:true,onceIn:{map:true},get once(){return !!this.onceIn[this.mode==='map'?'map':'references']},set once(v){this.onceIn[this.mode==='map'?'map':'references']=v},lau:false,trad:'',by:'base',size:'in',group:null,sel:null,hover:null};
 /* colour scheme: [key, colour, label] rows, and the key each writer falls under */
 const scheme=()=>st.by==='year'?[...YN.map((t,i)=>[''+i,YC[i],t]),['none',NONE,'Never won the prize']]:st.by==='region'?Object.keys(RC).map(t=>[t,RC[t],t]):people()?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:GN.map((g,i)=>[''+i,GC[i],g]);
@@ -109,23 +106,9 @@ function draw(){
 function pick(ev){const [x,y]=d3.pointer(ev,cv),z=mapScale(),m=st.mode==='map'?5:12;let best=null,bd=1e9;for(const n of nodes){const d=Math.hypot(T.applyX(n.x)-x,T.applyY(n.y)-y);if(d<Math.max(n.r*z+(m<12?1:4),m)&&d<bd){bd=d;best=n}}return best}
 
 /* ---------- panels */
-const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`,btn=id=>`<button class="link" data-id="${id}">${esc(N.get(id).n)}</button>`;
-const deep=e=>esc(e.u+'#:~:text='+e.f);
-/* one line per person; the year and text link to the sentence */
-const refs=(E,k)=>{const g=d3.group(E,e=>e[k]),a=(e,t)=>`<a href="${deep(e)}" target="_blank" rel="noopener">${t}</a>`,w=e=>e.k==='L'?'lecture':'banquet speech';
-  return `<ul class="refs">${[...g].map(([id,v])=>`<li>${btn(id)}, ${v.length===1?a(v[0],v[0].y+' '+w(v[0])):v[0].y+' '+v.sort((x,y)=>x.k<y.k?-1:1).map(e=>a(e,w(e))).join(' and ')}</li>`).join('')}</ul>`};
-const key=c=>st.mode==='references'?`<i style="background:${c}"></i>`:'';
-function panel(){
-  const p=$('#panel'),n=N.get(st.sel);if(!n){p.hidden=true;return}
-  const yr=y=>y<0?-y+' BC':y,place=st.mode==='map'&&n.p?esc(n.p):'',life=!n.b?'':n.d?`${yr(n.b)}–${yr(n.d)}`:`born ${yr(n.b)}`,by=D.edges.filter(e=>e.t===n.id&&vis(e)).sort((a,b)=>a.y-b.y),of=D.edges.filter(e=>e.s===n.id&&vis(e)).sort((a,b)=>N.get(a.t).n.localeCompare(N.get(b.t).n));
-  let h=`<button class="close" aria-label="Close">×</button><h2 tabindex="-1">${esc(n.n)}</h2><p>${[n.t,life].filter(Boolean).join(', ')}${place&&!n.pa&&n.b&&!n.d?` in ${place}.`:'.'}${place&&(n.pa||!n.b||n.d)?n.pa?` Birthplace uncertain, placed in ${place}.`:` Born in ${place}.`:''}<br>`;
-  h+=`${n.y?`Won the Nobel Prize in <a href="${esc(n.u)}" target="_blank" rel="noopener">${n.y}</a>.${n.h?'':' No lecture or speech available.'}`:status(n)==='never'?'Never won the Nobel Prize.':'Died before the first prize in 1901.'}</p>`;
-  if(n.sc!==undefined&&!people()){const s=D.sim.filter(e=>e.s===n.id||e.t===n.id).sort((a,b)=>b.v-a.v).slice(0,5);h+=`<h3>Most similar lectures</h3><ul class="refs">${s.map(e=>{const q=e.s===n.id?e.t:e.s;return `<li>${btn(q)}, ${N.get(q).y}</li>`}).join('')}</ul>`}
-  if(by.length)h+=`<h3>Named by${key(NAMED)}</h3>${refs(by,'s')}`;
-  if(of.length)h+=`<h3>Names${key(NAMES)}</h3>${refs(of,'t')}`;
-  if(!by.length&&!of.length)h+='<p>No references in the years and texts shown.</p>';
-  p.innerHTML=h;p.hidden=false;p.scrollTop=0;
-}
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const key=k=>st.mode==='references'?`<i style="background:${k==='in'?NAMED:NAMES}"></i>`:'';
+function panel(){const p=$('#panel'),n=N.get(st.sel);if(!n){p.hidden=true;return}p.innerHTML=writer(n,{mode:st.mode,vis,key,none:'No references in the years and texts shown.'});p.hidden=false;p.scrollTop=0}
 function select(id,focus){if(id&&st.lau&&!N.get(id).y){st.lau=false;framed=false;refresh()}st.sel=id;st.hover=null;$('#tip').hidden=true;const h=id?'#'+id:' ';try{history.replaceState(null,'',id?h:location.pathname+location.search);}catch{}
   if(id&&(st.mode==='references'||st.mode==='map'&&kn(id))&&!adj.has(id))build();else if(id&&!adj.has(id)&&st.mode!=='list'){setMode('references');}
   panel();if(!framed||W<=760)fit();draw();if(focus&&id)$('#panel h2').focus()}

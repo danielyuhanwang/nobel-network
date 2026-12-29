@@ -26,9 +26,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action
 #legend i,.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 #legend i.ln{height:3px;border-radius:0;vertical-align:middle}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--ivory);padding:4px 10px;font-size:14px;max-width:260px;line-height:1.35;z-index:5}
-#panel{position:absolute;right:0;top:0;bottom:0;width:min(400px,100%);background:var(--paper);border-left:1px solid var(--rule);overflow:auto;padding:20px 24px 32px;font-size:16px;z-index:6}
-#panel h2{font-size:25px;font-weight:500;line-height:1.2;margin:0 32px 2px 0}#panel h3{font-size:17px;font-weight:600;margin:22px 0 4px}
-#panel .close{position:absolute;right:14px;top:14px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;padding:6px 10px}
+:is(#panel,#card){position:absolute;right:0;top:0;bottom:0;width:min(400px,100%);background:var(--paper);border-left:1px solid var(--rule);overflow:auto;padding:20px 24px 32px;font-size:16px;z-index:6}
+:is(#panel,#card) h2{font-size:25px;font-weight:500;line-height:1.2;margin:0 32px 2px 0}:is(#panel,#card) h3{font-size:17px;font-weight:600;margin:22px 0 4px}
+:is(#panel,#card) .close{position:absolute;right:14px;top:14px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;padding:6px 10px}
 .refs{list-style:none;margin:0;padding:0}.refs li{padding:3px 0;line-height:1.45}
 .link{background:none;border:0;padding:0;color:var(--wine);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #time{display:flex;align-items:center;gap:16px;padding:10px 24px;border-top:1px solid var(--rule);font-size:15px}#time input[type=range]{flex:1;min-width:80px}#time output{font-variant-numeric:tabular-nums;min-width:88px}
@@ -55,17 +55,17 @@ h1{font-size:15px;font-weight:500;letter-spacing:-.01em}nav a{font-size:14px}
 #time{border:0;padding:8px 32px 16px;font-size:13px}#play{border-radius:99px;padding:5px 18px}
 input[type=range]{accent-color:var(--ink)}
 #tip{border-radius:6px;font-size:13px}
-#panel{background:var(--ivory);border-left:1px solid var(--ink);padding:12px 28px 36px;font-size:14.5px}#panel p{margin:0}
-#panel h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:.98;letter-spacing:-.02em;margin-bottom:10px}
-#panel h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:28px 0 8px}
-#panel .refs .link{color:var(--ink);text-decoration:none}#panel .refs .link:hover{color:var(--wine)}
+:is(#panel,#card){background:var(--ivory);border-left:1px solid var(--ink);padding:12px 28px 36px;font-size:14.5px}:is(#panel,#card) p{margin:0}
+:is(#panel,#card) h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:.98;letter-spacing:-.02em;margin-bottom:10px}
+:is(#panel,#card) h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:28px 0 8px}
+:is(#panel,#card) .refs .link{color:var(--ink);text-decoration:none}:is(#panel,#card) .refs .link:hover{color:var(--wine)}
 #list{padding:16px 32px}#list table{max-width:1100px;margin:auto;font-size:14px}#list th{font-weight:500}#list td{vertical-align:baseline}#list td .link{font-family:var(--serif);font-size:23px;line-height:1.1;color:var(--ink);text-decoration:none}#list td .link:hover{color:var(--wine)}
 article{max-width:820px;padding:56px 32px 96px;font-size:18px}article h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,116px);line-height:.95;letter-spacing:-.03em;margin:0 0 36px}
 @media(max-width:760px){header{padding:14px 16px 0}.hero{padding:14px 16px 12px;font-size:31px}.bar{padding:2px 16px 6px;gap:8px 14px;font-size:13px}.tabs{width:100%}.tabs button{flex:1 1 auto;padding:6px 2px}.search{flex:1 1 100%}.search input,.bar select{font-size:16px}
-#side{left:16px;right:16px;width:auto;display:flex;flex-wrap:wrap;gap:0 14px}#caption{flex:0 0 100%;margin-bottom:4px;font-size:12px;line-height:1.35}#opts{display:flex;gap:0 14px}main.listing{display:flex;flex-direction:column}.listing #side{position:static;order:-1;padding:4px 16px}.listing #list{position:relative;inset:auto;left:auto;flex:1;min-height:0}.bar{justify-content:flex-start}#legend li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#legend{left:16px;right:16px;font-size:12px;line-height:1.5}#legend:has(li:nth-child(7)){columns:2;column-gap:12px}#time{padding:8px 16px;gap:10px;flex-wrap:wrap}main:has(#panel:not([hidden])) :is(#side,#legend){display:none}#panel{top:auto;height:62%;width:100%;border-left:0;border-top:1px solid var(--ink);padding:16px 16px 28px}#panel h2{font-size:34px}#list{padding:12px 16px}article{padding:32px 16px 72px;font-size:17px}.hidem{display:none}}
+#side{left:16px;right:16px;width:auto;display:flex;flex-wrap:wrap;gap:0 14px}#caption{flex:0 0 100%;margin-bottom:4px;font-size:12px;line-height:1.35}#opts{display:flex;gap:0 14px}main.listing{display:flex;flex-direction:column}.listing #side{position:static;order:-1;padding:4px 16px}.listing #list{position:relative;inset:auto;left:auto;flex:1;min-height:0}.bar{justify-content:flex-start}#legend li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#legend{left:16px;right:16px;font-size:12px;line-height:1.5}#legend:has(li:nth-child(7)){columns:2;column-gap:12px}#time{padding:8px 16px;gap:10px;flex-wrap:wrap}main:has(:is(#panel,#card):not([hidden])) :is(#side,#legend){display:none}:is(#panel,#card){top:auto;height:62%;width:100%;border-left:0;border-top:1px solid var(--ink);padding:16px 16px 28px}:is(#panel,#card) h2{font-size:34px}#list{padding:12px 16px}article{padding:32px 16px 72px;font-size:17px}.hidem{display:none}}
 @media(max-height:700px){body.map{height:auto;min-height:100dvh;overflow:auto}main{flex:none;height:480px}}
 article table{margin:20px 0 32px}article th{font-weight:500}article h2{font-family:var(--serif);font-weight:400;font-size:36px;margin-top:56px}article .n{max-width:440px}article .n :is(th,td):last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
-#panel h3 i{display:inline-block;width:36px;height:2px;margin-left:10px;vertical-align:middle}
+:is(#panel,#card) h3 i{display:inline-block;width:36px;height:2px;margin-left:10px;vertical-align:middle}
 /* second row of the bottom bar: the dice button, under Play */
 #time{flex-wrap:wrap;row-gap:4px}#time::after{content:'';flex:0 0 100%;order:8}#time #dice{order:9}#time input[type=range]{flex:1 1 80px}
 /* dice button turns rainbow under the pointer */
@@ -73,12 +73,20 @@ article table{margin:20px 0 32px}article th{font-weight:500}article h2{font-fami
 @keyframes rainbow{to{background-position:-140px 0}}
 @media(prefers-reduced-motion:reduce){#dice:hover{animation:none}}
 /* pill buttons dip while held; app.js springs them back on click */
-.tabs button,#play,#dice{transition:transform .12s,box-shadow .2s,background-color .35s;touch-action:manipulation}
-:is(.tabs button,#play,#dice):active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 4px rgba(23,18,15,.38),inset 0 -1px 0 rgba(255,255,255,.45);transition-duration:.05s}
-.tabs button[aria-pressed=true]:active{box-shadow:inset 0 2px 4px #000,inset 0 -1px 0 rgba(255,255,255,.35)}
-@media(prefers-reduced-motion:reduce){:is(.tabs button,#play,#dice):active{transform:none}}
+.tabs button,.pills button,#play,#dice{transition:transform .12s,box-shadow .2s,background-color .35s;touch-action:manipulation}
+:is(.tabs button,.pills button,#play,#dice):active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 4px rgba(23,18,15,.38),inset 0 -1px 0 rgba(255,255,255,.45);transition-duration:.05s}
+:is(.tabs,.pills) button[aria-pressed=true]:active{box-shadow:inset 0 2px 4px #000,inset 0 -1px 0 rgba(255,255,255,.35)}
+@media(prefers-reduced-motion:reduce){:is(.tabs button,.pills button,#play,#dice):active{transform:none}}
 /* a light black tint fades in under the pointer; the open view is already black and the dice is rainbow */
-@media(hover:hover){.tabs button:not([aria-pressed=true]):hover,#play:hover{background-color:rgba(23,18,15,.22)}}
+@media(hover:hover){:is(.tabs,.pills) button:not([aria-pressed=true]):hover,#play:hover{background-color:rgba(23,18,15,.22)}}
 /* author search: a dropdown like the others, with typing */
 .search input{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%2317120f' stroke-width='1.2'%3E%3Cpath d='M.8.8 5 5 9.2.8'/%3E%3C/svg%3E") no-repeat right 5px center}
 .search input:focus{cursor:text}.search input::-webkit-search-cancel-button{display:none}
+/* facts page */
+.pills{display:flex;gap:6px;margin:0 0 28px}.pills button{font-size:14px;background:none;border:1px solid var(--ink);border-radius:99px;padding:5px 16px;cursor:pointer}.pills button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+.pick{margin:0;font-size:15px}.pick select{background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:5px 2px;margin-left:4px;max-width:100%}
+article .note{margin:10px 0 0;font-size:15px;color:var(--soft)}article .tw table{margin:14px 0 12px}article .rk{width:44px;color:var(--soft);font-variant-numeric:tabular-nums}article th.num{text-align:right}article :is(th,td):last-child{padding-right:0}
+.more{background:none;border:0;padding:4px 0;font-size:15px;color:var(--wine);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:760px){.pick select{font-size:16px}article table{font-size:14px}article .tw :is(td,th){padding-right:10px}}
+/* the same panel on the facts page, over the page as it stands */
+#card{position:fixed}
