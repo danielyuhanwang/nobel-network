@@ -54,7 +54,7 @@ body.reading :is(.bar,main,#time){display:none}</style></head>
 <body class="map">
 <header>
   <div class="brand"><h1><a href="index.html">The Nobel Network</a></h1><p>The writers whom Nobel laureates name in Stockholm, 1901–2026</p></div>
-  <nav aria-label="Pages"><a href="index.html" aria-current="page">Map</a><a href="method.html">Method</a></nav>
+  <nav aria-label="Pages"><a href="method.html">Method</a></nav>
 </header>
 <div class="bar">
   <div class="tabs" role="group" aria-label="View">
@@ -235,7 +235,7 @@ function showPage(p,id){
   document.body.classList.toggle('reading',p!=='index');
   $('#page-method').hidden=p!=='method';
   document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')===p+'.html'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(p==='index'){size();if(id)select(id,true)}else{$('#page-'+p).scrollTop=0;scrollTo(0,0);$('#page-'+p).focus({preventScroll:true})}
+  if(p==='index'){size();if(id)select(id,true);else{select(null);framed=false;if(st.mode!=='references')setMode('references');fit();draw()}}else{$('#page-'+p).scrollTop=0;scrollTo(0,0);$('#page-'+p).focus({preventScroll:true})}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a'),m=a&&/^(index|method)\.html(?:#(.+))?$/.exec(a.getAttribute('href'));if(m){e.preventDefault();showPage(m[1],m[2])}});
 </script>

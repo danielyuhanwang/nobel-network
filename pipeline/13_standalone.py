@@ -10,7 +10,7 @@ function showPage(p,id){
   document.body.classList.toggle('reading',p!=='index');
   $('#page-method').hidden=p!=='method';
   document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')===p+'.html'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(p==='index'){size();if(id)select(id,true)}else{$('#page-'+p).scrollTop=0;scrollTo(0,0);$('#page-'+p).focus({preventScroll:true})}
+  if(p==='index'){size();if(id)select(id,true);else{select(null);framed=false;if(st.mode!=='references')setMode('references');fit();draw()}}else{$('#page-'+p).scrollTop=0;scrollTo(0,0);$('#page-'+p).focus({preventScroll:true})}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a'),m=a&&/^(index|method)\\.html(?:#(.+))?$/.exec(a.getAttribute('href'));if(m){e.preventDefault();showPage(m[1],m[2])}});
 '''
