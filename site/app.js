@@ -98,11 +98,11 @@ function legend(){
   const L=$('#legend'),it=st.mode==='references'?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:st.mode==='similarity'?GN.map((g,i)=>[i,GC[i],g]):[];
   L.innerHTML=it.map(([k,c,t])=>`<li><button data-k="${k}" aria-pressed="${st.group===k}"><i style="background:${c}"></i>${t}</button></li>`).join('')+(st.mode==='references'&&nodes.some(n=>n.d.y>st.year)?`<li><i style="border:2px solid ${WINE}"></i>Named before winning</li>`:'')+(links.some(l=>l.mutual)?`<li><i class="ln" style="background:${BLUE}"></i>Laureates who name each other</li>`:'');
   $('#caption').textContent=st.mode==='references'?'A line joins a laureate to each writer they name. A larger circle means more laureates name that writer.':
-    st.mode==='similarity'?'Sixty-three lectures, joined to those they most resemble in language and subject. A larger circle is a longer lecture. Colours mark groups found by the computer. Red lines mark the closest pairs of different nationalities, at least twenty years apart.':'';
+    st.mode==='similarity'?'Sixty-three lectures, joined to those they most resemble in language and subject. A larger circle is a longer lecture. Colours mark groups found by the computer. Red lines mark the closest pairs from different regions or languages, at least twenty years apart.':'';
 }
 function list(){
   const r=D.nodes.filter(n=>kn(n.id)&&(!st.trad||n.t===st.trad)&&(st.once||kn(n.id)>1)).sort((a,b)=>kn(b.id)-kn(a.id)||a.n.localeCompare(b.n));
-  $('#list').innerHTML=`<table><thead><tr><th>Writer</th><th class="num">Laureates</th><th class="hidem">Nationality</th><th>Prize</th><th class="hidem">Named by</th></tr></thead><tbody>${r.map(n=>`<tr><td>${btn(n.id)}</td><td class="num">${kn(n.id)}</td><td class="hidem">${n.t}</td><td>${n.y||(status(n)==='never'?'Never':'Died before')}</td><td class="hidem">${[...K.get(n.id)].map(i=>esc(sf(N.get(i)))).join(', ')}</td></tr>`).join('')}</tbody></table>`;
+  $('#list').innerHTML=`<table><thead><tr><th>Writer</th><th class="num">Laureates</th><th class="hidem">Region or language</th><th>Prize</th><th class="hidem">Named by</th></tr></thead><tbody>${r.map(n=>`<tr><td>${btn(n.id)}</td><td class="num">${kn(n.id)}</td><td class="hidem">${n.t}</td><td>${n.y||(status(n)==='never'?'Never':'Died before')}</td><td class="hidem">${[...K.get(n.id)].map(i=>esc(sf(N.get(i)))).join(', ')}</td></tr>`).join('')}</tbody></table>`;
 }
 function ui(){
   $('#yl').textContent=`1901–${st.year}`;$('#yr').value=st.year;
