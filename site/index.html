@@ -13,19 +13,21 @@
   <div class="tabs" role="group" aria-label="View">
     <button data-mode="references" aria-pressed="true">References</button><button data-mode="similarity" aria-pressed="false">Similarity</button><button data-mode="list" aria-pressed="false">All Writers</button>
   </div>
-  <div class="search"><label class="vh" for="q">Search for an author</label><input id="q" type="search" placeholder="Search for an author" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><ul id="hits" role="listbox" hidden></ul></div>
   <label id="colorby">Color by <select id="by"></select></label>
-  <label id="laur"><input type="checkbox" id="lau"> Laureates only</label>
-  <div class="opts" id="opts">
-    <label>Region or language <select id="trad"><option value="">All</option></select></label>
-    <label><input type="checkbox" id="speech" checked> Banquet speeches</label>
-    <label><input type="checkbox" id="once"> Authors named once</label>
-  </div>
+  <div class="search"><label class="vh" for="q">Search for an author</label><input id="q" type="search" placeholder="Search for an author" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><ul id="hits" role="listbox" hidden></ul></div>
+  <label id="region">Region or language <select id="trad"><option value="">All</option></select></label>
 </div>
 <main>
   <canvas id="c" aria-label="Network map. The All Writers view gives the same information as text." role="img"></canvas>
   <div id="list" hidden></div>
-  <p id="caption"></p>
+  <div id="side">
+    <p id="caption"></p>
+    <label id="laur"><input type="checkbox" id="lau"> Laureates only</label>
+    <div id="opts">
+      <label><input type="checkbox" id="speech" checked> Banquet speeches</label>
+      <label><input type="checkbox" id="once"> Authors named once</label>
+    </div>
+  </div>
   <ul id="legend"></ul>
   <div id="tip" hidden></div>
   <aside id="panel" hidden aria-live="polite"></aside>
