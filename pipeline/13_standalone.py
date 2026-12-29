@@ -16,4 +16,4 @@ document.addEventListener('click',e=>{const a=e.target.closest('a'),m=a&&/^(inde
 '''
 h=h.replace('</body>',js(nav)+'\n</body>')
 assert '<script src' not in h and 'href="style.css"' not in h
-open('republic-of-letters.html','w').write(h)
+open('nobel-network.html','w').write(h)

@@ -12,4 +12,4 @@ Open `site/index.html` in a browser. It is a static site with no build step, so 
 
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     .venv/bin/python pipeline/10_analyze.py
-- `republic-of-letters.html` is the whole site (map and method) in one file, made by `pipeline/13_standalone.py`. Rerun it after any change to `site/`.
+- `nobel-network.html` is the whole site (map and method) in one file, made by `pipeline/13_standalone.py`. Rerun it after any change to `site/`.
