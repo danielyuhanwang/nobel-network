@@ -1,0 +1,222 @@
+# year slug L/S | author[, author] | paraphrase (our words, never the lecture's)
+1903 bjornson S|William Shakespeare|Praises the plays for their sense of poetic justice and faith in life.
+1903 bjornson S|Molière, Ludvig Holberg|Cites their costumed comic figures as proof that great comedy has always had a purpose.
+1903 bjornson S|Victor Hugo|Names Hugo his hero among more recent writers.
+1908 eucken L|Johann Wolfgang von Goethe|Takes Goethe as the model of an art that draws outward things into the life of the soul.
+1909 lagerlof S|August Strindberg, Esaias Tegnér|Counts him among the Swedish writers to whom she owes a debt.
+1909 lagerlof S|Hans Christian Andersen|Remembers childhood readings aloud, where she says her debt to other writers began.
+1923 yeats S|Henrik Ibsen|Says the Irish theatre might never have existed without Ibsen's and Bjørnson's.
+1923 yeats S|William Blake|Recalls years spent interpreting Blake's philosophy with a friend.
+1923 yeats S|Emanuel Swedenborg|Traces Blake, and so part of his own thinking, back to Swedenborg.
+1929 mann S|Johann Wolfgang von Goethe|Borrows a playful Goethe love poem to describe how the prize has upset his household.
+1930 lewis L|Thomas Mann|Says The Magic Mountain seems to hold the whole of intellectual Europe.
+1930 lewis L|Honoré de Balzac, Charles Dickens|Learned from him that ordinary people could be described as one really saw them.
+1930 lewis L|William Faulkner|Hails a young Faulkner, nineteen years before his prize, for freeing Southern fiction from gentility.
+1930 lewis L|Ernest Hemingway, Mark Twain|Holds him up against the genteel tradition of American letters.
+1930 lewis L|Robert Frost|Lists him among the few first-rate writers inside the American Academy.
+1936 oneill S|August Strindberg|Declares Strindberg the greatest of modern dramatists and the source of his own vocation.
+1936 oneill S|Friedrich Nietzsche|Calls Nietzsche a master in his sphere, as Strindberg is in the theatre.
+1937 gard S|Leo Tolstoy|Credits Tolstoy with a decisive influence on his development as a novelist.
+1938 buck L|William Shakespeare|Imagines Shakespeare plundering the early Chinese story collections for plots.
+1938 buck L|Emily Dickinson|Quotes her on the difference between nature and art.
+1947 gide S|Paul Valéry|Regrets that his friend of half a century did not live to receive the honour.
+1952 mauriac S|Honoré de Balzac|Compares the shrinking free world to the magic skin in Balzac's novel.
+1952 mauriac S|Fyodor Dostoevsky, Leo Tolstoy, Charles Dickens, Selma Lagerlöf, George Eliot|A foreign novelist loved because readers recognised themselves in distant lives.
+1952 mauriac S|Friedrich Nietzsche|Sets his own characters, who know they have souls, against a Europe told that God is dead.
+1952 mauriac S|August Strindberg|Sees in him the world of a writer without hope, which faith spared Mauriac.
+1952 mauriac S|André Malraux|Quotes him on revolution taking the place once held by eternal life.
+1957 camus S|Friedrich Nietzsche|Invokes his hope for a society ruled by the creator, not the judge.
+1959 quasimodo L|William Shakespeare|Opens with a line from Macbeth to define the poet's condition.
+1959 quasimodo L|Dante Alighieri|Discusses Dante's plain style, by way of Eliot, as the hardest style of all.
+1959 quasimodo L|T. S. Eliot|Cites Eliot's account of Dante's language.
+1961 andric S|Johann Wolfgang von Goethe, Albert Camus|Agrees with him that an artist's task is to make, not to explain.
+1962 steinbeck S|William Faulkner|Answers Faulkner's own Nobel speech on fear and the human heart.
+1963 seferis L|Homer|Compares Cavafy to Homer's shape-shifting Proteus.
+1963 seferis L|W. B. Yeats|Calls Yeats especially dear and recalls his memoir of the Stockholm trip.
+1963 seferis L|E. M. Forster|Recalls what Forster told him about his friend Cavafy.
+1963 seferis L|François Rabelais|Borrows a Rabelaisian insult to describe the pedant in Solomos.
+1963 seferis S|Percy Bysshe Shelley|Quotes Shelley, noting he was said to have inspired Alfred Nobel.
+1963 seferis S|Heraclitus|Uses his warning about the sun keeping its measure to argue for justice.
+1968 kawabata L|Murasaki Shikibu|Places The Tale of Genji at the summit of classical Japanese prose.
+1970 solzhenitsyn L|Fyodor Dostoevsky|Builds the lecture around the remark that beauty will save the world.
+1970 solzhenitsyn L|Albert Camus|Singles out Camus's Nobel speech and endorses its conclusions.
+1970 solzhenitsyn L|George Orwell|Credits Orwell with understanding how language can erase events.
+1970 solzhenitsyn L|Anna Akhmatova|Mourns her as a writer condemned to create in silence.
+1971 neruda L|Arthur Rimbaud|Closes on Rimbaud's prophecy of entering splendid cities.
+1972 boll L|Leo Tolstoy|Retells Lenin's remark that Russian literature had no peasants before Tolstoy.
+1972 boll S|Thomas Mann|Remembers him among earlier German laureates driven out of their country.
+1975 montale L|Dante Alighieri|Wonders why the Divine Comedy did not at once lift Italian prose to its level.
+1975 montale S|Dante Alighieri|Calls Dante the greatest of all poets.
+1976 bellow L|Marcel Proust|Leans on Time Regained in arguing that art must come before ideas.
+1976 bellow L|Honoré de Balzac|Relays Robbe-Grillet's claim that character mattered only in Balzac's age.
+1976 bellow L|Leo Tolstoy|Reads Ivan Ilyich as a man who finds reality once practical ends fall away.
+1976 bellow L|Joseph Conrad|Recalls reading Conrad when he should have been studying economics, and adopts his creed of art.
+1976 bellow L|Ernest Hemingway|Discusses his distrust of large words after the First World War.
+1976 bellow L|D. H. Lawrence|Weighs Lawrence's complaint that human character had grown stale.
+1977 aleixandre L|Stéphane Mallarmé|Admires the delicacy he brought to slight subjects.
+1977 aleixandre L|Francisco de Quevedo|Claims him as part of the Golden Age inheritance his generation received.
+1978 singer L|Charles Baudelaire, August Strindberg, Edgar Allan Poe|Found comfort in him as a fellow pessimist.
+1978 singer L|Plato|Imagines the poet whom Plato banished returning to save humanity.
+1978 singer L|Emanuel Swedenborg|Found solace in him through an interest in psychic research.
+1979 elytis L|Homer|Finds the sea in Homer reaching us undamaged by time.
+1979 elytis L|Arthur Rimbaud|Pairs Rimbaud's sea and sun with Homer's.
+1980 milosz L|Friedrich Nietzsche|Fears that Nietzsche's forecast of European nihilism has come true.
+1980 milosz L|Selma Lagerlöf|Says her tale of Nils, flying above the earth yet seeing its details, shaped his idea of poetry.
+1980 milosz L|Dante Alighieri|Names Dante patron saint of poets in exile.
+1980 milosz L|William Blake|Sets his cousin Oscar Milosz beside Blake as a visionary.
+1980 milosz L|Emanuel Swedenborg|Cites him as a source for both Blake and Oscar Milosz.
+1981 canetti S|Franz Kafka|Learned from Kafka how to make oneself small and so escape power.
+1982 marquez L|Thomas Mann|Recalls Mann's Nobel hopes for joining north and south, and declines to share the illusion.
+1982 marquez L|William Faulkner|Calls Faulkner his master and answers his refusal to accept the end of man.
+1982 marquez L|Pablo Neruda|Remembers Neruda's words from the same platform.
+1982 marquez S|Homer, Dante Alighieri, Pablo Neruda|Raises a toast to poetry with his work as an example.
+1983 golding L|William Shakespeare|Jokes about growing older than Shakespeare without growing wiser.
+1985 simon L|Gustave Flaubert|Works through Flaubert's fiction and letters to separate the novel from its moral.
+1985 simon L|Jean-Paul Sartre|Rejects the demand that a writer must first have something to say.
+1985 simon L|Honoré de Balzac|Uses him to represent the novel as social lesson, which he rejects.
+1985 simon L|Charles Baudelaire|Borrows his ironic definition of realism.
+1985 simon L|Fyodor Dostoevsky|Reports Breton's boredom with the description of Raskolnikov's room.
+1985 simon L|William Faulkner|Uses Benjy's howl to show how association can carry a story.
+1985 simon L|Karl Marx|Starts from Marx on labour and value to describe a writer's work.
+1985 simon L|Marcel Proust|Admires him for finding beauty in the most ordinary objects.
+1985 simon L|Joseph Conrad|Cites his famous preface on what fiction must make us see.
+1985 simon L|Paul Valéry|Answers questions about his intentions with Valéry's words.
+1985 simon L|Stendhal|Examines whether Julien Sorel's end is convincing, and how Stendhal wrote memory.
+1985 simon L|Stéphane Mallarmé|Cites him on style as already a kind of verse.
+1985 simon L|André Malraux|Mocks the grand titles of novels that promise revealed truths.
+1986 soyinka L|Voltaire, Georg Wilhelm Friedrich Hegel|Names him among revered European thinkers who theorised racial superiority.
+1987 brodsky L|Fyodor Dostoevsky|Rereads the remark about beauty as a promise to individuals, not to the world.
+1987 brodsky L|Charles Dickens|Argues that readers of Dickens find it harder to shoot their fellow men.
+1987 brodsky L|Dante Alighieri|Offers Dante as proof that a language lives through its poems.
+1987 brodsky L|Anna Akhmatova, Osip Mandelstam, Robert Frost|Names one of the poets who should have stood in his place.
+1989 cela L|Plato|Builds his account of language on the Cratylus.
+1989 cela L|Aristotle, Heraclitus|Brings him into a long argument about language and human nature.
+1989 cela L|Francisco de Quevedo|Quotes him on wanting old age without admitting to it.
+1989 cela S|Miguel de Cervantes|Names Cervantes as his teacher in brevity.
+1990 paz L|Charles Baudelaire|Calls him the first poet to chase modernity and find only time.
+1990 paz L|Daniel Defoe|Recalls being shipwrecked with Robinson in his grandfather's library.
+1990 paz L|Francisco de Quevedo|Counts himself a descendant of Quevedo without being a Spaniard.
+1991 gordimer L|Jean-Paul Sartre|Debates his view that a writer must sometimes stop writing and act.
+1991 gordimer L|W. B. Yeats|Borrows two of his phrases for solitude and uprising.
+1991 gordimer L|Honoré de Balzac|Mentions Barthes's reading of Balzac's Sarrasine as storytelling in itself.
+1991 gordimer L|James Joyce|Cites his chosen strategy of exile and cunning.
+1991 gordimer L|Albert Camus|Thinks Camus put the question of commitment best.
+1991 gordimer L|Fyodor Dostoevsky, Marcel Proust|Names him as one of the professors she met in the local library.
+1991 gordimer L|Franz Kafka|Reads his parable of three dogs as an image of the writer's quest.
+1991 gordimer L|Gustave Flaubert|Recalls his trial over Madame Bovary in a history of censorship.
+1991 gordimer L|Jorge Luis Borges|Begins from his story of a prisoner reading a jaguar's markings.
+1991 gordimer L|Samuel Beckett|Measures The Satanic Verses against what Beckett did for existential anguish.
+1991 gordimer L|Gabriel García Márquez|Cites his Bolívar as a study of power meeting death, and his view of a writer's duty.
+1991 gordimer L|Salman Rushdie|Defends Rushdie, then in hiding under the fatwa.
+1991 gordimer L|E. M. Forster|Cites his modest call to connect.
+1991 gordimer L|Bertolt Brecht|Quotes his lines on dark times in weighing art against politics.
+1991 gordimer S|Franz Kafka|Compares the colour bar to the gate in Kafka's parable of the law.
+1991 gordimer S|Gustave Flaubert, Jean-Paul Sartre|Jokes about his distaste for honours while accepting hers.
+1992 walcott L|Homer|Sets his own Odyssey beside the Ramayana performed by village children.
+1992 walcott L|Daniel Defoe|Makes Crusoe the figure of the poet forging his own tools.
+1992 walcott L|Percy Bysshe Shelley|Hears Ozymandias in the ruins of empire, then sets the elegy aside.
+1992 walcott L|Joseph Conrad|Objects to the note of judgement in his writing on the tropics.
+1992 walcott L|V. S. Naipaul|Mentions the Port of Spain streets that Naipaul's prose preserved.
+1994 oe L|W. B. Yeats|Feels closer to Yeats than to his compatriot Kawabata.
+1994 oe L|Selma Lagerlöf|Tells how Nils's adventures sustained him as a boy in wartime.
+1994 oe L|Mark Twain|Says Huckleberry Finn justified his nights alone in the forest.
+1994 oe L|François Rabelais|Describes learning grotesque realism through his teacher's translation of Rabelais.
+1994 oe L|William Blake|Cites Kathleen Raine's distinction, made about Blake, between vague and ambiguous.
+1994 oe L|George Orwell|Adopts Orwell's word for ordinary decency.
+1994 oe L|Milan Kundera|Finds his master's idea of Europe in Kundera's account of the novel.
+1994 oe S|Selma Lagerlöf|Jokes that Nils taught him Sweden's geography better than Japan's.
+1994 oe S|Murasaki Shikibu|Admits that he once preferred Lagerlöf to Lady Murasaki.
+1995 heaney L|Homer|Finds in Homer the tough-minded truth about violence, and the weeping of Odysseus.
+1995 heaney L|W. B. Yeats|Follows Yeats in trying to hold reality and justice in one thought.
+1995 heaney L|Emily Dickinson|Regrets having once undervalued her inwardness.
+1995 heaney L|T. S. Eliot|Admits he was slow to see the strangeness of Eliot.
+1995 heaney L|Samuel Beckett|Takes Beckett as evidence that art can meet its historical moment.
+1995 heaney L|Robert Frost|Loved Frost for his farmer's accuracy.
+1995 heaney L|Osip Mandelstam|Measures his own predicament against Mandelstam's fate.
+1995 heaney L|Anna Akhmatova|Recalls the woman in the prison queue who asked whether she could describe it.
+1997 fo L|Molière|Names him, with Ruzzante, as his greatest master.
+1997 fo S|Molière|Imagines Queen Christina, Molière and the first draft of Tartuffe.
+1999 grass L|Leo Tolstoy|Notes that Anna Karenina was a serial, and recalls Tolstoy on his mother's shelf.
+1999 grass L|Fyodor Dostoevsky, Selma Lagerlöf, Knut Hamsun|Remembers reading him obsessively from his mother's bookcase.
+1999 grass L|Herman Melville|Calls him one of the masters who taught him to read aloud as he wrote.
+1999 grass L|Jonathan Swift|Holds up A Modest Proposal as a model of writers who offend.
+1999 grass L|Albert Camus|Prays, half in jest, to Camus's Sisyphus.
+1999 grass L|François Rabelais|Recalls Rabelais running from the Inquisition as the price of laughter.
+1999 grass L|Theodor Adorno|Describes writing under, and against, his verdict on poetry after Auschwitz.
+1999 grass L|Salman Rushdie|Shares with Rushdie the idea that a lost city can feed a life's work.
+2000 gao L|Franz Kafka|Honours him as a founder of modern fiction who wrote without reward.
+2000 gao L|Friedrich Nietzsche|Blames the cult of the superman for the disasters of the century.
+2001 naipaul L|Marcel Proust|Builds the lecture on Proust's split between the writing self and the social self.
+2001 naipaul L|Hans Christian Andersen, Molière|One of the few authors he could enjoy as a colonial schoolboy.
+2002 kertesz L|Marcel Proust|Says life under socialism worked on him as the madeleine did on Proust.
+2002 kertesz L|Franz Kafka, George Orwell|Sees in his work the old language falling apart.
+2002 kertesz L|Jean-Paul Sartre|Takes up Sartre's question of whom one writes for, and distrusts it.
+2002 kertesz L|Friedrich Nietzsche|Recalls the pull of the marching crowd as something Dionysian.
+2002 kertesz L|Immanuel Kant|Finds that ethics offered no defence.
+2003 coetzee L|Daniel Defoe|Answers Defoe with a story: an ageing Crusoe reads reports from the man who writes for him.
+2005 pinter L|Pablo Neruda|Reads out Neruda's poem on the bombing of civilians in Spain.
+2006 pamuk L|Fyodor Dostoevsky|Shares Dostoevsky's mixture of love and anger toward the West.
+2007 lessing L|Leo Tolstoy|Describes a woman in a drought-stricken African village reading a torn section of Anna Karenina.
+2007 lessing L|V. S. Naipaul|Traces his talent to a father who loved literature.
+2008 clezio L|Jean-Paul Sartre|Weighs him against Dagerman, and later salutes one of his plays.
+2008 clezio L|Miguel de Cervantes, Jonathan Swift, Honoré de Balzac, Victor Hugo|Found him in his grandmother's library, where he discovered world literature.
+2008 clezio L|William Shakespeare, Dante Alighieri|Offers him as proof that an artist can bear witness.
+2008 clezio L|Franz Kafka|Cites The Trial for showing the absurdity of the world.
+2008 clezio L|William Faulkner|Cites Sanctuary for showing the world's wickedness.
+2008 clezio L|James Joyce|Cites Finnegans Wake for the world's phantasmagoria.
+2008 clezio L|Arthur Rimbaud, Juan Rulfo, José María Arguedas|Includes him in the long dedication that closes the lecture.
+2010 vargas_llosa L|Gustave Flaubert|Learned from Flaubert that talent is discipline and patience.
+2010 vargas_llosa L|Jean-Paul Sartre|Learned from Sartre that words are acts.
+2010 vargas_llosa L|Miguel de Cervantes, Honoré de Balzac, Leo Tolstoy, Charles Dickens, Thomas Mann, Joseph Conrad|A teacher of scope and ambition in the novel.
+2010 vargas_llosa L|William Faulkner|Learned from Faulkner that form can raise or ruin a subject.
+2010 vargas_llosa L|Albert Camus, George Orwell|Learned from him that literature without morality is inhuman.
+2010 vargas_llosa L|André Malraux|Learned from Malraux that the epic is still possible.
+2010 vargas_llosa L|Victor Hugo|Remembers carrying Marius through the sewers as a child reader.
+2010 vargas_llosa L|Jorge Luis Borges, Gabriel García Márquez, Juan Rulfo|Discovered him, and Latin America, while living in Paris.
+2010 vargas_llosa S|Mark Twain|Compares himself to the pauper mistaken for a prince.
+2012 yan L|William Faulkner, Gabriel García Márquez|Took from him the courage to claim a literary territory of his own.
+2013 munro L|Hans Christian Andersen|Rewrote the ending of The Little Mermaid as a child, because it was too sad.
+2014 modiano L|Charles Baudelaire|Places Baudelaire's swans beside Yeats's, and thinks of him as a poet of the city.
+2014 modiano L|Leo Tolstoy|Admires how fully he entered Anna Karenina, down to the sky and the landscape.
+2014 modiano L|Charles Dickens, Honoré de Balzac, Fyodor Dostoevsky|Envies the slower time in which he worked, and the city he made his own.
+2014 modiano L|W. B. Yeats|Lingers over The Wild Swans at Coole as a poem that belongs to its moment.
+2014 modiano L|Gustave Flaubert|Cites his claim to be Madame Bovary as a case of total identification.
+2014 modiano L|Marcel Proust|Doubts that memory can be recovered today with Proust's fullness.
+2014 modiano L|Edgar Allan Poe|Turns to The Man of the Crowd as an early portrait of the modern city.
+2014 modiano L|Osip Mandelstam|Hears his own feeling for a lost city in a Mandelstam poem.
+2015 alexievich L|Plato|Traces the idea of communism back to Plato's ideal state.
+2015 alexievich L|Fyodor Dostoevsky|Takes from him the thought that people know more than literature has recorded.
+2015 alexievich L|Gustave Flaubert|Turns his image of himself as a pen into her own, as an ear.
+2015 alexievich L|Friedrich Nietzsche|Invokes his doubt that any artist can match reality.
+2015 alexievich L|Theodor Adorno|Recalls his verdict on poetry after Auschwitz to argue for testimony.
+2016 dylan L|Herman Melville|Retells Moby-Dick at length as one of three books that never left him.
+2016 dylan L|Homer|Retells the Odyssey as a story that lives inside songs.
+2016 dylan L|Miguel de Cervantes, Daniel Defoe, Jonathan Swift, Charles Dickens|School reading that gave him a way of looking at life.
+2016 dylan S|William Shakespeare|Suspects that Shakespeare, busy staging plays, never asked whether they were literature.
+2016 dylan S|Albert Camus, Thomas Mann, Ernest Hemingway, Rudyard Kipling|One of the laureates whose company astonishes him.
+2017 ishiguro L|Marcel Proust|Read him while ill in bed and found the structure for his second novel.
+2017 ishiguro L|E. M. Forster|Extends his idea of flat and round characters to relationships.
+2017 ishiguro L|Salman Rushdie, V. S. Naipaul|Credits him with opening British fiction to the wider world.
+2018 tokarczuk L|Thomas Mann|Puzzles over how Hans Castorp exists, and draws on Doctor Faustus.
+2018 tokarczuk L|Hans Christian Andersen|Remembers his talking teapot as her first lesson in tenderness.
+2018 tokarczuk L|E. M. Forster|Starts from his distinction between story and plot.
+2018 tokarczuk L|Aristotle|Favours his definition of fiction as a kind of truth.
+2018 tokarczuk S|Selma Lagerlöf|Bows across time to the first woman to win the prize.
+2019 handke L|Johann Wolfgang von Goethe|Borrows his phrase for a singular event to describe his mother's stories.
+2019 handke S|Selma Lagerlöf|Wishes her wild geese a flight over every country.
+2020 gluck L|William Shakespeare|Memorised the songs from the plays as a child.
+2020 gluck L|William Blake|Tells how The Little Black Boy won her private contest for the world's best poem.
+2020 gluck L|Emily Dickinson|Felt chosen by her voice as a private ally.
+2020 gluck L|T. S. Eliot|Hears Prufrock's opening as an invitation to one reader.
+2021 gurnah L|D. H. Lawrence|Begins from a Lawrence poem about watching pupils write.
+2022 ernaux L|Gustave Flaubert, Marcel Proust|One of the authors she lived inside, then had to break with.
+2022 ernaux L|Albert Camus, Jean-Paul Sartre, Jonathan Swift, Hans Christian Andersen, Miguel de Cervantes, Charles Dickens|Part of the reading that chance, more than school, put in her hands.
+2022 ernaux L|Franz Kafka|Saw her own fate in his parable of the gate.
+2022 ernaux L|Victor Hugo|Quotes him on every life being shared with others.
+2022 ernaux L|Arthur Rimbaud|Hears Rimbaud behind her vow to avenge her people.
+2022 ernaux L|Jean-Jacques Rousseau|Claims, after his Confessions, the right to tell an ordinary life.
+2022 ernaux S|Albert Camus|Remembers hearing of his prize on the radio at seventeen.
+2023 fosse L|Franz Kafka|Was relieved to find that Kafka, too, called writing a form of prayer.
+2025 krasznahorkai S|Franz Kafka|Read The Castle at twelve to impress his brother, and says it sealed his fate.
+2025 krasznahorkai S|Fyodor Dostoevsky, William Faulkner|Thanks him by name in a litany of gratitude.
+2026 carson L|Homer|Reads the meeting of Lykaon and Achilles in the Iliad.

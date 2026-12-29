@@ -1,0 +1,94 @@
+# I declared influence or formative reading | H homage or praise | D quoted or discussed | C criticised or opposed | unlisted = passing mention
+1903 bjornson S: I Hugo; D Shakespeare, Holberg, Molière
+1905 sienkiewicz S: D Horace
+1908 eucken L: D Petrarch, Goethe
+1909 lagerlof S: I *
+1921 france S: H *
+1923 yeats L: H Gregory, Synge, Lennox, O'Casey; D Martyn, Raifteirí, Hyde, Burns
+1923 yeats S: I Ibsen, Bjørnson, Blake, Swedenborg
+1929 mann S: D Goethe
+1930 lewis L: I Garland, Balzac, Dickens; H Dreiser, Cather, Sherwood, Mencken, O'Neill, Hemingway, Upton, Thomas Mann, Whitman, Twain, Wolfe, Wilder, Dos Passos, Benét, Michael Gold, Faulkner, Masters, Millay, Sandburg, Jeffers, Lindsay, Cabell, Hergesheimer, Nathan, Edwin, Frost; C Howells, Longfellow, Emerson, Holmes, James Russell, Alcott; D Samuel Johnson, Villon
+1936 oneill S: I *
+1937 gard S: I Tolstoy; D Hardy
+1938 buck L: D Shi, Luo, Cao, Gao E, Yuan Mei, Yuan Zhen, Hu Shih, Lu Xun, Dickinson, George William, Shakespeare
+1944 jensen S: H Oehlenschläger
+1947 gide S: H Valéry
+1950 russell L: D Huc
+1952 mauriac S: H Dostoevsky, Tolstoy, George Eliot, Dickens, Lagerlöf; D Nietzsche, Greene, Malraux, Strindberg, Chesterton, Balzac
+1956 jimenez S: H Gullberg
+1957 camus S: D Nietzsche
+1959 quasimodo L: D Shakespeare, Dante, Virgil, Eliot, Villani, Poliziano, Aeschylus; C della Casa
+1961 andric S: D *
+1962 steinbeck S: H Faulkner
+1963 seferis L: H Solomos, Kalvos, Palamas, Cavafy, Sikelianos, Makriyannis, Yeats, Gullberg, Korais, Papadiamantis; D Homer, Rabelais, Forster, Feraios
+1963 seferis S: D *
+1966 agnon S: I Maimonides, Rashi
+1967 asturias L: H Garcilaso, Landívar, Bello, Martí, Darío, Molina; D Bernal, Menéndez, Uslar, Henríquez, Sarmiento, Mármol, Batres; C Chateaubriand
+1968 kawabata L: H Murasaki; D Dōgen, Myōe, Ikkyū, Ryōkan, Saigyō, Akutagawa, Shinran, Sei, Yukihira, Komachi, Eifuku, Yashiro
+1970 solzhenitsyn L: H Zamyatin, Akhmatova, Camus, Böll, Mauriac; D Dostoevsky, Solovyov, Orwell
+1971 neruda L: D Rimbaud
+1972 boll L: D Caesar, Tolstoy, Luxemburg
+1972 boll S: H Sachs, Mann, Hesse, Hauptmann
+1975 montale L: H Dante; D Mayakovsky, Croce, Gilson, Bellay, Pater, Ronsard, Waley
+1975 montale S: H Dante
+1976 bellow L: I Conrad; C Robbe-Grillet; D Proust, Tolstoy, Lawrence, Hegel, Hemingway, Bowen, Malachi, Friedman, Seton, George Watson, Wind, Auerbach, Connolly, Balzac
+1977 aleixandre L: I Garcilaso, León, John of, Góngora, Quevedo, Lope, Galdós, Machado, Unamuno, Jiménez, Bécquer, Ortega, Azorín, Baroja, Valle; H Cernuda, Salinas, Prados, Alonso, Diego, Lorca, Guillén, Alberti, Altolaguirre, Mallarmé
+1978 singer L: I Baudelaire, Verlaine, Poe, Strindberg, Swedenborg, Nachman, Zeitlin, Israel; D Spengler, Plato
+1979 elytis L: I Pindar, Romanos; H Hölderlin, Solomos, Cavafy, Palamas, Sikelianos, Kazantzakis, Seferis; D Homer, Rimbaud, Sappho
+1980 milosz L: I Oscar, Weil, Lagerlöf, Ovid; H Dante, Sebyła, Piwowar; D Blake, Swedenborg, Nietzsche, Sarbiewski, Wells
+1981 canetti S: I *
+1982 marquez L: I Faulkner; H Neruda; D Pigafetta, Mann
+1982 marquez S: H *
+1983 golding L: H Shakespeare, Jonson; D Churchill, Julian, Keats, Elytis
+1984 seifert L: D *
+1985 simon L: H Proust; C Balzac, Malraux, Sartre, Montherlant; D Flaubert, Tynyanov, Stendhal, Baudelaire, Dostoevsky, Faulkner, Valéry, Novalis, Wilde, Marx, Breton, Faguet, Conrad, Martineau, Gombrich, Mallarmé, Shklovsky, Lacan, Jakobson
+1986 soyinka L: H First, Brink, Breytenbach; C Hegel, Hume, Montesquieu, Locke, Voltaire, Gobineau, Frobenius, Louw, Becher; D Roux, Cope
+1987 brodsky L: I Mandelstam, Tsvetaeva, Frost, Akhmatova, Auden; D Dostoevsky, Montale, Dickens, Baratynsky, Arnold, Adorno, Strand, Dante
+1988 mahfouz L: D *
+1989 cela L: I Baroja; D Horace, Aristotle, Plato, Democritus, Protagoras, Quevedo, Alemán, Bacon, Descartes, Austin, Diamond, Heraclitus, Henry, Bühler, Wittgenstein, Scheler, Unamuno, Saussure
+1989 cela S: I *
+1990 paz L: I Lope, Quevedo, Defoe, Dumas; D Tocqueville, Baudelaire, Seneca, Augustine, Aquinas, Hegel
+1991 gordimer L: I Proust, Chekhov, Dostoevsky; H Rushdie, Soyinka, Ngũgĩ, Mapanje, Cronin, Serote, Breytenbach, Brutus, Seroke, Themba, La Guma, Nakasa, Matshikiza; D Sartre, Yeats, Barthes, Kazantzakis, Balzac, Joyce, Camus, Borges, Lévi, Forster, Márquez, Burgess, Kafka, Brecht, Miłosz, Grass, Beckett, Flaubert
+1991 gordimer S: D *
+1992 walcott L: H Perse, Césaire, Rhys, C. L. R., Selvon; C Trollope, Froude, Lévi, Greene, Fermor, Conrad; D Shelley, Homer, Defoe, Naipaul, Brodsky, Kingsley
+1994 oe L: I Yeats, Rabelais, Watanabe, Lagerlöf, Twain, Bakhtin; H Mo Yan, Kim, Zheng; D Kawabata, Blake, Dōgen, Raine, Auden, O'Connor, Orwell, Kundera, Nyrop
+1994 oe S: I Lagerlöf; D Murasaki
+1995 heaney L: I Keats, Hopkins, Frost, Chaucer, Owen, Bishop, Lowell, Kavanagh; H Mandelstam, Yeats, Beckett, Celan, Gregory, Synge; D Homer, Dickinson, Akhmatova, Stevens, Rilke, Eliot, Samuel Johnson, MacLeish, Tacitus, Keating, Gerald, Pound, Wordsworth
+1995 heaney S: D *
+1996 szymborska L: D *
+1997 fo L: I Beolco, Molière; D Savinio
+1997 fo S: D *
+1998 saramago L: I Pessoa; H Camões
+1999 grass L: I Melville, Döblin, Luther, Dostoevsky, Tolstoy, Hamsun, Raabe, Baum, Lagerlöf; H Saro-Wiwa; D Böll, Adorno, Swift, Rabelais, Rushdie, Camus
+1999 grass S: I *
+2000 gao L: H Kafka, Pessoa, Cao, Shi; C Nietzsche; D Descartes
+2001 naipaul L: I Andersen, Aesop, Molière, Rostand; D Proust, Sainte-Beuve, Raleigh, Gandhi, Narayan
+2002 kertesz L: I Borowski; C Kant; D Proust, Orwell, Kafka, Sartre, Nietzsche, Freud, Pilinszky
+2003 coetzee L: D *
+2004 jelinek L: D Heidegger
+2005 pinter L: H Neruda
+2006 pamuk L: H Montaigne; D Dostoevsky
+2007 lessing L: H Pamuk, Naipaul, Coetzee; D Tolstoy
+2008 clezio L: I Dagerman, Cervantes, Barham, Swift, Hugo, Balzac, Rochon, Urville, Cook, Polo, London; M Gramsci, Goethe, Aristotle, Cicero, Rabelais, Condorcet, Rousseau, Staël, Solzhenitsyn, Hwang, Laâbi, Kundera, Stowe, Claire, Byron, Tolstoy; D Heraclitus, Rumi, Swedenborg, Joyce, Colette, Lao She, Matthiessen, Leopold; H *
+2009 muller L: H *
+2010 vargas_llosa L: I Flaubert, Faulkner, Martorell, Cervantes, Dickens, Balzac, Tolstoy, Conrad, Mann, Sartre, Camus, Orwell, Malraux, Aron, Revel, Popper, Berlin, Dumas, Hugo, Verne, Miller, Borges; H Paz, Cortázar, Márquez, Fuentes, Cabrera, Rulfo, Onetti, Carpentier, Edwards, Donoso, Liu, Barral; D Vallejo, Arguedas
+2010 vargas_llosa S: D *
+2012 yan L: I Pu, Faulkner, Márquez, Xu; D Laozi, Shen
+2013 munro L: I *
+2014 modiano L: H Yeats, Mandelstam, Balzac, Dickens, Dostoevsky; D Quincey, Poe, Tolstoy, Flaubert, Baudelaire, Proust, Sue
+2015 alexievich L: I Adamovich; D Dostoevsky, Flaubert, Adorno, Nietzsche, Shalamov, Chaadayev, Plato, Aristophanes, Aron
+2015 alexievich S: I *
+2016 dylan L: I Melville, Remarque, Homer, Cervantes, Defoe, Swift, Scott, Dickens; D Donne
+2016 dylan S: H Kipling, Shaw, Mann, Buck, Camus, Hemingway; D Shakespeare
+2017 ishiguro L: I Proust, Bradbury, Carter, Bailey; H Rushdie, Naipaul; D Forster
+2018 tokarczuk L: I Andersen; D Comenius, Forster, Aristotle, Mann
+2018 tokarczuk S: H *
+2019 handke L: H Tranströmer; D Goethe
+2019 handke S: H *
+2020 gluck L: I Blake, Dickinson, Shakespeare; D Eliot
+2021 gurnah L: D *
+2022 ernaux L: D Rousseau, Hugo, Kafka; I *
+2022 ernaux S: I *
+2023 fosse L: D Hauge, Derrida, Bakhtin, Kafka
+2025 krasznahorkai S: I Kafka; H *
+2026 carson L: D *
