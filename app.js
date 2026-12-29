@@ -29,16 +29,12 @@ function build(){
     for(const l of links)l.mutual=seen.has(l.target+l.source);links.sort((a,b)=>a.mutual-b.mutual);
     for(const id of on)mk(id,3+3.1*Math.sqrt(kn(id)));
   }else{
-    const lec=D.nodes.filter(n=>n.th&&n.y<=st.year&&(!st.win||n.y>st.year-20)),r=n=>4+Math.sqrt(n.wd)/9,on=new Set(lec.map(n=>n.id));
+    const lec=D.nodes.filter(n=>n.sc!==undefined&&n.y<=st.year&&(!st.win||n.y>st.year-20)),r=n=>4+Math.sqrt(n.wd)/9,on=new Set(lec.map(n=>n.id));
     if(st.mode==='similarity'){
       const gs=GN.map((_,i)=>i);anchors=gs.map(i=>({x:Math.cos(i/6*6.283-2.6)*330,y:Math.sin(i/6*6.283-2.6)*230,label:GN[i],g:i}));
       lec.forEach(n=>mk(n.id,r(n),{g:n.sc}));
       for(const e of D.sim)if(on.has(e.s)&&on.has(e.t))links.push({source:e.s,target:e.t,v:e.v});
       for(const e of D.aff)if(on.has(e.s)&&on.has(e.t)){const l=links.find(l=>(l.source===e.s&&l.target===e.t)||(l.source===e.t&&l.target===e.s));if(l)l.far=1;else links.push({source:e.s,target:e.t,v:e.v,far:1})}
-    }else{
-      anchors=D.themes.map((t,i)=>({x:Math.cos(i/7*6.283-1.571)*360,y:Math.sin(i/7*6.283-1.571)*260,label:t,g:i}));
-      lec.forEach(n=>{const o=n.th.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,2),w=o.map(a=>Math.exp(2.2*a[0])),s=d3.sum(w);
-        mk(n.id,r(n),{tx:d3.sum(o,(a,i)=>w[i]/s*anchors[a[1]].x),ty:d3.sum(o,(a,i)=>w[i]/s*anchors[a[1]].y),g:o[0][1]})});
     }
   }
   adj=new Map(nodes.map(n=>[n.id,new Set()]));for(const l of links){adj.get(l.source).add(l.target);adj.get(l.target).add(l.source)}
@@ -47,7 +43,6 @@ function build(){
   sim.force('collide',d3.forceCollide(n=>n.r+(st.mode==='references'?4+n.r*.5:9)).strength(.8));
   if(st.mode==='references')sim.force('link',d3.forceLink(links).id(n=>n.id).distance(70).strength(l=>.5/Math.sqrt(Math.min(adj.get(l.source.id).size,adj.get(l.target.id).size)||1))).force('charge',d3.forceManyBody().strength(n=>-150-n.r*n.r*2.6).distanceMax(900)).force('x',d3.forceX(0).strength(W>H?.035:.09)).force('y',d3.forceY(0).strength(W>H?.085:.05));
   else if(st.mode==='similarity')sim.force('link',d3.forceLink(links).id(n=>n.id).distance(80).strength(l=>l.source.g===l.target.g?.1:.01)).force('charge',d3.forceManyBody().strength(-160)).force('x',d3.forceX(n=>anchors[n.g].x).strength(.14)).force('y',d3.forceY(n=>anchors[n.g].y).strength(.14));
-  else sim.force('charge',d3.forceManyBody().strength(-45)).force('x',d3.forceX(n=>n.tx).strength(.2)).force('y',d3.forceY(n=>n.ty).strength(.2));
   if(!same){framed=false;sim.tick(reduce?400:40)}
   if(reduce){if(same)sim.tick(120);sim.stop();fit();draw()}
   ui();
@@ -70,7 +65,7 @@ function draw(){
     const early=st.mode==='references'&&n.d.y&&n.d.y>st.year;ctx.fillStyle=early?IVORY:c;ctx.fill();ctx.lineWidth=early?2:1.5;ctx.strokeStyle=early?c:n.id===st.sel?INK:IVORY;ctx.stroke()}
   ctx.globalAlpha=1;const boxes=[];
   if(anchors.length){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`600 ${W>760?17:13}px ${getComputedStyle(document.body).fontFamily}`;
-    for(const a of anchors){const far=st.mode==='themes'?1.48:1,mem=nodes.filter(n=>n.g===a.g);let x=T.applyX(a.x*far),y=T.applyY(a.y*(st.mode==='themes'?1.3:1));
+    for(const a of anchors){const mem=nodes.filter(n=>n.g===a.g);let x=T.applyX(a.x),y=T.applyY(a.y);
       if(st.mode==='similarity'){if(!mem.length)continue;x=T.applyX(d3.mean(mem,n=>n.x));y=d3.min(mem,n=>Y(n)-n.r*z)-16}
       const w=ctx.measureText(a.label).width;x=Math.max(w/2+8,Math.min(W-w/2-8,x));y=Math.max(14,y);ctx.lineWidth=5;ctx.strokeStyle=IVORY;ctx.strokeText(a.label,x,y);ctx.fillStyle=INK;ctx.fillText(a.label,x,y);boxes.push([x-w/2,y-10,x+w/2,y+10])}}
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
@@ -90,8 +85,7 @@ function panel(){
   const life=n.b?`${n.b<0?-n.b+' BC':n.b}–${n.d?(n.d<0?-n.d+' BC':n.d):''}`:'',by=D.edges.filter(e=>e.t===n.id&&vis(e)).sort((a,b)=>a.y-b.y),of=D.edges.filter(e=>e.s===n.id&&vis(e)).sort((a,b)=>!!b.qt-!!a.qt||N.get(a.t).n.localeCompare(N.get(b.t).n)),who=new Set(by.map(e=>e.s)).size;
   let h=`<button class="close" aria-label="Close">×</button><h2 tabindex="-1">${esc(n.n)}</h2><p class="meta">${[life,n.t].filter(Boolean).join(' · ')}</p>`;
   h+=`<p>${n.y?`Nobel Prize in Literature, <a href="${esc(n.u)}" target="_blank" rel="noopener">${n.y}</a>. ${n.h.includes('L')?'Gave a lecture.':n.h?'No lecture on record, only a banquet speech.':'No lecture or usable speech on record.'}`:status(n)==='never'?'Alive after the prize began in 1901, but never received it.':'Died before the prize existed.'}</p>`;
-  if(n.th&&st.mode!=='references'){const o=n.th.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,2);h+=`<h3>Closest themes</h3><p>${o.map(a=>D.themes[a[1]]).join('; ')}</p>`;
-    const s=D.sim.filter(e=>e.s===n.id||e.t===n.id).sort((a,b)=>b.v-a.v).slice(0,5);h+=`<h3>Most similar lectures</h3><ul class="refs">${s.map(e=>{const q=e.s===n.id?e.t:e.s;return `<li>${btn(q)} <small>${N.get(q).y}</small></li>`}).join('')}</ul>`}
+  if(n.sc!==undefined&&st.mode!=='references'){const s=D.sim.filter(e=>e.s===n.id||e.t===n.id).sort((a,b)=>b.v-a.v).slice(0,5);h+=`<h3>Most similar lectures</h3><ul class="refs">${s.map(e=>{const q=e.s===n.id?e.t:e.s;return `<li>${btn(q)} <small>${N.get(q).y}</small></li>`}).join('')}</ul>`}
   if(by.length)h+=`<h3>Named by ${plural(who,'laureate')}</h3><ul class="refs">${by.map(e=>refLi(e,e.s)).join('')}</ul>`;
   if(of.length)h+=`<h3>Names ${plural(new Set(of.map(e=>e.t)).size,'writer')}</h3><ul class="refs">${of.map(e=>refLi(e,e.t)).join('')}</ul>`;
   if(!by.length&&!of.length)h+='<p class="meta">No references in the years and texts shown.</p>';
@@ -104,7 +98,7 @@ function legend(){
   const L=$('#legend'),it=st.mode==='references'?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:st.mode==='similarity'?GN.map((g,i)=>[i,GC[i],g]):[];
   L.innerHTML=it.map(([k,c,t])=>`<li><button data-k="${k}" aria-pressed="${st.group===k}"><i style="background:${c}"></i>${t}</button></li>`).join('')+(st.mode==='references'&&nodes.some(n=>n.d.y>st.year)?`<li><i style="border:2px solid ${WINE}"></i>Named before winning</li>`:'')+(links.some(l=>l.mutual)?`<li><i class="ln" style="background:${BLUE}"></i>Laureates who name each other</li>`:'');
   $('#caption').textContent=st.mode==='references'?'A line joins a laureate to each writer they name. A larger circle means more laureates name that writer.':
-    st.mode==='similarity'?'Sixty-three lectures, joined to those they most resemble in language and subject. A larger circle is a longer lecture. Colours mark groups found by the computer. Red lines mark the closest pairs from different traditions, at least twenty years apart.':'Each lecture sits nearest the themes it speaks to most, compared with the others. A larger circle is a longer lecture.';
+    st.mode==='similarity'?'Sixty-three lectures, joined to those they most resemble in language and subject. A larger circle is a longer lecture. Colours mark groups found by the computer. Red lines mark the closest pairs from different traditions, at least twenty years apart.':'';
 }
 function list(){
   const r=D.nodes.filter(n=>kn(n.id)&&(!st.trad||n.t===st.trad)&&(st.once||kn(n.id)>1)).sort((a,b)=>kn(b.id)-kn(a.id)||a.n.localeCompare(b.n));
@@ -141,7 +135,7 @@ $('#q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefaul
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sel&&e.target.id!=='q')select(null)});
 addEventListener('resize',size);
 /* start */
-const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(location.search).get('view');if(N.has(h0))st.sel=h0;if(['themes','similarity','list'].includes(m0))st.mode=m0;
+const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(location.search).get('view');if(N.has(h0))st.sel=h0;if(['similarity','list'].includes(m0))st.mode=m0;
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(N.has(h))select(h)});
 {const b=$('main').getBoundingClientRect();W=b.width;H=b.height}
 st.mode==='list'?setMode('list'):build();size();
