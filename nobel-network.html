@@ -236,7 +236,7 @@ const GN=['Group A','Group B','Group C','Group D','Group E','Group F'];
 const SH={'Dante Alighieri':'Dante','Murasaki Shikibu':'Murasaki','Augustine of Hippo':'Augustine','Thomas Aquinas':'Aquinas','Inca Garcilaso de la Vega':'Inca Garcilaso','Lady Gregory':'Lady Gregory'};
 const sf=n=>{if(SH[n.n]||n.t==='Asian'&&/^(Shi|Cao|Wu|Pu|Luo|Zheng|Sima|Shen) /.test(n.n))return SH[n.n]||n.n;const p=n.n.replace(/ of Hippo$/,'').split(' ');if(p.length<2)return n.n;if(['Mo','Li','Du','Gao','Han','Bai','Lao','Zhang','Lu','Yuan'].includes(p[0]))return n.n;
   for(const w of ['García','Vargas','von','de','Le','du','Martin'])if(p.includes(w)&&p.indexOf(w)>0)return (w==='von'||w==='de')?p[p.length-1]:p.slice(p.indexOf(w)).join(' ');return p[p.length-1]};
-const st={mode:'references',year:2026,speech:true,onceIn:{map:true},get once(){return !!this.onceIn[this.mode==='map'?'map':'references']},set once(v){this.onceIn[this.mode==='map'?'map':'references']=v},lau:false,trad:'',by:'base',size:'in',group:null,sel:null,hover:null};
+const st={mode:'references',year:2026,speech:true,onceIn:{map:true},get once(){return !!this.onceIn[this.mode==='map'?'map':'references']},set once(v){this.onceIn[this.mode==='map'?'map':'references']=v},lau:true,trad:'',by:'base',size:'in',group:null,sel:null,hover:null};
 /* colour scheme: [key, colour, label] rows, and the key each writer falls under */
 const scheme=()=>st.by==='year'?[...YN.map((t,i)=>[''+i,YC[i],t]),['none',NONE,'Never won the prize']]:st.by==='region'?Object.keys(RC).map(t=>[t,RC[t],t]):people()?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:GN.map((g,i)=>[''+i,GC[i],g]);
 const keyOf=n=>st.by==='year'?(n.y?''+Math.min(6,Math.floor((n.y-1901)/20)):'none'):st.by==='region'?n.t:people()?status(n):''+n.sc;
@@ -394,7 +394,7 @@ $('#q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefaul
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sel&&e.target.id!=='q')select(null)});
 addEventListener('resize',size);
 /* start */
-const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(location.search).get('view');if(N.has(h0))st.sel=h0;if(['similarity','map','list'].includes(m0))st.mode=m0;
+const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(location.search).get('view');if(N.has(h0)){st.sel=h0;if(!N.get(h0).y)st.lau=false}if(['similarity','map','list'].includes(m0))st.mode=m0;
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(N.has(h))select(h)});
 {const b=$('main').getBoundingClientRect();W=b.width;H=b.height}
 st.mode==='list'?setMode('list'):build();size();
