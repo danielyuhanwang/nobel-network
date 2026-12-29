@@ -76,6 +76,9 @@ for e in edges:
 S['rank']=[(n['n'],n['k'],len(lec[q]),len(strong[q]),n['y']) for q,n in sorted(nodes.items(),key=lambda x:-x[1]['k'])[:30]]
 cit=collections.Counter(s for (s,y) in by)
 S['period_rates']={nodes[q]['n']:[f"{len({s for (s,y),ts in by.items() if a<=y<=b and q in ts})}/{sum(a<=y<=b for _,y in by)}" for a,b in PER] for q in sorted(refd,key=lambda q:-len(refd[q]))[:20]}
+# ---- places for the Map view (08_places.py)
+for q,v in (json.load(open('data/places.json')) if os.path.exists('data/places.json') else {}).items():
+    if q in nodes: nodes[q].update(p=v['p'],xy=v['c'],**({} if v['b']=='town' else {'pa':1}))
 # ---- similarity network (lectures only)
 D,C,E,o,_=simlib.load(); I=[i for i,d in enumerate(D) if d['kind']=='lecture']
 R=np.stack([E[o==i].mean(0) for i in I]); V=R-R.mean(0); V/=np.linalg.norm(V,axis=1,keepdims=True); W=V@V.T

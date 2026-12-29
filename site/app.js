@@ -11,10 +11,16 @@ const SH={'Dante Alighieri':'Dante','Murasaki Shikibu':'Murasaki','Augustine of 
 const sf=n=>{if(SH[n.n]||n.t==='Asian'&&/^(Shi|Cao|Wu|Pu|Luo|Zheng|Sima|Shen) /.test(n.n))return SH[n.n]||n.n;const p=n.n.replace(/ of Hippo$/,'').split(' ');if(p.length<2)return n.n;if(['Mo','Li','Du','Gao','Han','Bai','Lao','Zhang','Lu','Yuan'].includes(p[0]))return n.n;
   for(const w of ['García','Vargas','von','de','Le','du','Martin'])if(p.includes(w)&&p.indexOf(w)>0)return (w==='von'||w==='de')?p[p.length-1]:p.slice(p.indexOf(w)).join(' ');return p[p.length-1]};
 const status=n=>n.y?'laureate':(n.d||9999)>1901?'never':'before';
-const st={mode:'references',year:2026,speech:true,once:false,lau:false,trad:'',by:'base',group:null,sel:null,hover:null};
+const st={mode:'references',year:2026,speech:true,onceIn:{map:true},get once(){return !!this.onceIn[this.mode==='map'?'map':'references']},set once(v){this.onceIn[this.mode==='map'?'map':'references']=v},lau:false,trad:'',by:'base',group:null,sel:null,hover:null};
 /* colour scheme: [key, colour, label] rows, and the key each writer falls under */
-const scheme=()=>st.by==='year'?[...YN.map((t,i)=>[''+i,YC[i],t]),['none',NONE,'Never won the prize']]:st.by==='region'?Object.keys(RC).map(t=>[t,RC[t],t]):st.mode==='references'?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:GN.map((g,i)=>[''+i,GC[i],g]);
-const keyOf=n=>st.by==='year'?(n.y?''+Math.min(6,Math.floor((n.y-1901)/20)):'none'):st.by==='region'?n.t:st.mode==='references'?status(n):''+n.sc;
+const scheme=()=>st.by==='year'?[...YN.map((t,i)=>[''+i,YC[i],t]),['none',NONE,'Never won the prize']]:st.by==='region'?Object.keys(RC).map(t=>[t,RC[t],t]):people()?[['laureate',WINE,'Laureate'],['never',GOLD,'Never received the prize'],['before',GREY,'Died before 1901']]:GN.map((g,i)=>[''+i,GC[i],g]);
+const keyOf=n=>st.by==='year'?(n.y?''+Math.min(6,Math.floor((n.y-1901)/20)):'none'):st.by==='region'?n.t:people()?status(n):''+n.sc;
+/* References and Map show the same people under the same colours */
+const people=()=>st.mode==='references'||st.mode==='map';
+/* world map in a 1000-wide plane; circles are pulled to their birthplace and pushed off one another */
+const proj=d3.geoNaturalEarth1().rotate([-11,0]).fitWidth(1000,{type:'MultiPoint',coordinates:[[-169,0],[-168.9,0],[190.9,0],[11,-57],[11,83]]}),gp=d3.geoPath(proj),LAND=new Path2D(gp({type:'GeometryCollection',geometries:WORLD.map(c=>({type:'MultiPolygon',coordinates:c}))})),TOP=proj([11,80])[1],BOT=proj([11,-56])[1];
+const mapScale=()=>st.mode==='map'?Math.min(3,Math.sqrt(T.k)):Math.sqrt(T.k);let spreadK=0;
+function spread(){spreadK=T.k;const z=mapScale()/T.k,g=.45/T.k;sim.force('collide').radius(n=>n.r*z+g)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=$('#c'),ctx=cv.getContext('2d');let W=0,H=0,T=d3.zoomIdentity,nodes=[],links=[],sim=null,adj=new Map(),anchors=[],framed=false;
 const pos=new Map();
@@ -36,6 +42,12 @@ function build(){
     for(const e of D.edges)if(vis(e)&&(!st.lau||N.get(e.t).y)&&(kn(e.t)>=min||N.get(e.t).y||e.t===st.sel||e.s===st.sel)){on.add(e.s);on.add(e.t);const k=e.s+e.t;if(!seen.has(k)){seen.add(k);links.push({source:e.s,target:e.t,v:1})}}
     for(const l of links)l.mutual=seen.has(l.target+l.source);links.sort((a,b)=>a.mutual-b.mutual);
     for(const id of on)mk(id,area(id,5.2,2.4));
+  }else if(st.mode==='map'){
+    const on=new Set(),seen=new Set();
+    for(const n of D.nodes)if(n.xy&&kn(n.id)&&(!st.lau||n.y)&&(st.once||kn(n.id)>1||n.id===st.sel))on.add(n.id);
+    for(const e of D.edges)if(vis(e)&&on.has(e.s)&&on.has(e.t)&&!seen.has(e.s+e.t)){seen.add(e.s+e.t);links.push({source:e.s,target:e.t,v:1})}
+    for(const l of links)l.mutual=seen.has(l.target+l.source);
+    for(const id of on){const [hx,hy]=proj(N.get(id).xy),n=mk(id,area(id,2.1,0),{hx,hy});if(n.x===undefined){n.x=hx;n.y=hy}}
   }else{
     const lec=D.nodes.filter(n=>n.sc!==undefined&&n.y<=st.year),r=n=>area(n.id,7.5,3.6),on=new Set(lec.map(n=>n.id));
     if(st.mode==='similarity'){
@@ -51,38 +63,44 @@ function build(){
   sim.force('collide',d3.forceCollide(n=>n.r+(st.mode==='references'?4+n.r*.5:9)).strength(.8));
   if(st.mode==='references')sim.force('link',d3.forceLink(links).id(n=>n.id).distance(70).strength(l=>.5/Math.sqrt(Math.min(adj.get(l.source.id).size,adj.get(l.target.id).size)||1))).force('charge',d3.forceManyBody().strength(n=>-150-n.r*n.r*2.6).distanceMax(900)).force('x',d3.forceX(0).strength(W>H?.035:.09)).force('y',d3.forceY(0).strength(W>H?.085:.05));
   else if(st.mode==='similarity')sim.force('link',d3.forceLink(links).id(n=>n.id).distance(80).strength(l=>l.source.g===l.target.g?.1:.01)).force('charge',d3.forceManyBody().strength(-160)).force('x',d3.forceX(n=>anchors[n.g].x).strength(.14)).force('y',d3.forceY(n=>anchors[n.g].y).strength(.14));
+  else if(st.mode==='map'){sim.alphaDecay(.05).force('link',d3.forceLink(links).id(n=>n.id).strength(0)).force('x',d3.forceX(n=>n.hx).strength(n=>Math.min(.8,.1+.06*kn(n.id)))).force('y',d3.forceY(n=>n.hy).strength(n=>Math.min(.8,.1+.06*kn(n.id)))).force('collide',d3.forceCollide().strength(.7).iterations(2));framed=false;fit();spread()}
+  zoom.scaleExtent(st.mode==='map'?[.3,60]:[.15,8]);
   if(!same){framed=false;sim.tick(reduce?400:40)}
   if(reduce){if(same)sim.tick(120);sim.stop();fit();draw()}
   ui();
 }
 function tick(){if(!framed)fit();draw()}
-function fit(){ if(!nodes.length||!W)return;const pw=!$('#panel').hidden&&W>760?400:0,m=W>760?70:30,lp=W>760&&W-pw<1250?230:0,top=W>760?20:$('#panel').hidden?$('#side').offsetHeight+16:16,F=W<=760&&!$('#panel').hidden&&adj.has(st.sel)?nodes.filter(n=>n.id===st.sel||adj.get(st.sel).has(n.id)):nodes,an=F===nodes?anchors:[],
+function fit(){ if(!nodes.length||!W)return;if(st.mode==='map'){const open=!$('#panel').hidden,wide=W>760,l=wide?270:0,r=wide?(open?410:20):0,t=wide?6:open?6:$('#side').offsetHeight+12,b=wide?10:open?H*.62+6:$('#legend').offsetHeight+16,w=W-l-r,h=Math.max(60,H-t-b),k=wide?Math.min(w/1000,h/(BOT-TOP)):h/(BOT-TOP),cx=wide?500:proj([15,0])[0];
+    T=d3.zoomIdentity.translate(l+w/2-k*cx,t+h/2-k*(TOP+BOT)/2).scale(k);cv.__zoom=T;if(sim&&sim.force('collide')&&Math.abs(k/spreadK-1)>.05)spread();return}
+  const pw=!$('#panel').hidden&&W>760?400:0,m=W>760?70:30,lp=W>760&&W-pw<1250?230:0,top=W>760?20:$('#panel').hidden?$('#side').offsetHeight+16:16,F=W<=760&&!$('#panel').hidden&&adj.has(st.sel)?nodes.filter(n=>n.id===st.sel||adj.get(st.sel).has(n.id)):nodes,an=F===nodes?anchors:[],
   xs=F.map(n=>n.x).concat(an.map(a=>a.x)),ys=F.map(n=>n.y).concat(an.map(a=>a.y*1.3)),bot=W>760?40:$('#panel').hidden?$('#legend').offsetHeight+24:H*.62+16,a=d3.min(xs),b=d3.max(xs),c=d3.min(ys),d=d3.max(ys),
   k=Math.min((W-pw-lp-2*m)/(b-a||1),Math.max(40,H-top-bot-20)/(d-c||1),1.6);T=d3.zoomIdentity.translate(lp+(W-pw-lp)/2-k*(a+b)/2,top+(H-top-bot)/2-k*(c+d)/2).scale(k);cv.__zoom=T}
-const zoom=d3.zoom().scaleExtent([.15,8]).on('zoom',e=>{T=e.transform;if(e.sourceEvent)framed=true;draw()});
+const zoom=d3.zoom().scaleExtent([.15,8]).on('zoom',e=>{T=e.transform;if(e.sourceEvent)framed=true;if(st.mode==='map'&&sim&&Math.abs(T.k/spreadK-1)>.08){spread();if(reduce)sim.alpha(.6).tick(60);else sim.alpha(.5).restart()}draw()});
 
 /* ---------- drawing */
 function dimmed(n){const f=st.hover||st.sel;if(f&&adj.has(f)&&n.id!==f&&!adj.get(f).has(n.id))return true;
-  if(st.mode==='references'&&st.trad&&n.d.t!==st.trad&&!(f))return true;if(st.group!==null&&keyOf(n.d)!==st.group)return true;return false}
+  if(people()&&st.trad&&n.d.t!==st.trad&&!(f))return true;if(st.group!==null&&keyOf(n.d)!==st.group)return true;return false}
 function draw(){
   const dpr=devicePixelRatio||1,f=st.hover||st.sel;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  const X=n=>T.applyX(n.x),Y=n=>T.applyY(n.y),z=Math.sqrt(T.k);
-  ctx.lineWidth=1;for(const l of links){const a=l.source,b=l.target,on=f&&(a.id===f||b.id===f);if(f&&adj.has(f)&&!on){ctx.strokeStyle='rgba(110,70,45,.05)'}else ctx.strokeStyle=on||l.far?'rgba(204,58,44,.6)':st.mode==='similarity'?`rgba(110,70,45,${Math.max(.05,l.v*.5)})`:'rgba(110,70,45,.16)';if(l.mutual&&(!f||!adj.has(f)||on))ctx.strokeStyle=BLUE;ctx.lineWidth=l.mutual?2.5:l.far&&!f?2:1;ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke()}
+  const X=n=>T.applyX(n.x),Y=n=>T.applyY(n.y),z=mapScale();
+  if(st.mode==='map'){ctx.save();ctx.translate(T.x,T.y);ctx.scale(T.k,T.k);ctx.fillStyle='#e6bf97';ctx.fill(LAND);ctx.lineWidth=.8/T.k;ctx.strokeStyle=IVORY;ctx.stroke(LAND);ctx.restore()}
+  ctx.lineWidth=1;for(const l of links){const a=l.source,b=l.target,on=f&&(a.id===f||b.id===f);if(st.mode==='map'&&(l.mutual||!on))continue;if(f&&adj.has(f)&&!on){ctx.strokeStyle='rgba(110,70,45,.05)'}else ctx.strokeStyle=on||l.far?'rgba(204,58,44,.6)':st.mode==='similarity'?`rgba(110,70,45,${Math.max(.05,l.v*.5)})`:'rgba(110,70,45,.16)';if(l.mutual&&(!f||!adj.has(f)||on))ctx.strokeStyle=BLUE;ctx.lineWidth=l.mutual?2.5:l.far&&!f?2:1;ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke()}
   const col=new Map(scheme().map(r=>[r[0],r[1]])),dm=new Map(nodes.map(n=>[n,dimmed(n)]));
   for(const n of nodes){const r=n.r*z,c=col.get(keyOf(n.d));ctx.globalAlpha=dm.get(n)?.13:1;ctx.beginPath();ctx.arc(X(n),Y(n),r,0,7);
-    const early=st.mode==='references'&&n.d.y&&n.d.y>st.year;ctx.fillStyle=early?IVORY:c;ctx.fill();ctx.lineWidth=early?2:1.5;ctx.strokeStyle=early?c:n.id===st.sel?INK:IVORY;ctx.stroke()}
-  ctx.globalAlpha=1;const boxes=[];
+    const early=people()&&n.d.y&&n.d.y>st.year;ctx.fillStyle=early?IVORY:c;ctx.fill();ctx.lineWidth=st.mode==='map'?(early?1.5:.8):early?2:1.5;ctx.strokeStyle=early?c:n.id===st.sel?INK:IVORY;ctx.stroke()}
+  ctx.globalAlpha=1;if(st.mode==='map')for(const l of links)if(l.mutual&&(!f||!adj.has(f)||l.source.id===f||l.target.id===f)){ctx.strokeStyle=BLUE;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(l.source),Y(l.source));ctx.lineTo(X(l.target),Y(l.target));ctx.stroke()}
+  const boxes=[];
   if(anchors.length){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${W>760?26:19}px ${SERIF}`;
     for(const a of anchors){const mem=nodes.filter(n=>n.g===a.g);let x=T.applyX(a.x),y=T.applyY(a.y);
       if(st.mode==='similarity'){if(!mem.length)continue;x=T.applyX(d3.mean(mem,n=>n.x));y=d3.min(mem,n=>Y(n)-n.r*z)-16}
       const w=ctx.measureText(a.label).width;x=Math.max(w/2+8,Math.min(W-w/2-8,x));y=Math.max(14,y);ctx.lineWidth=5;ctx.strokeStyle=IVORY;ctx.strokeText(a.label,x,y);ctx.fillStyle=INK;ctx.fillText(a.label,x,y);boxes.push([x-w/2,y-10,x+w/2,y+10])}}
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
   const sorted=[...nodes].sort((a,b)=>(b.id===f)-(a.id===f)||dm.get(a)-dm.get(b)||b.r-a.r);let drawn=0;
-  for(const n of sorted){if(dm.get(n))break;const big=n.id===f,r=n.r*z,s=big?17:Math.max(12,Math.min(20,9+r*.55)),x=X(n);let y=Y(n)+r+s*.95;if(x<-50||x>W+50||y<0||y>H+20)continue;
+  for(const n of sorted){if(dm.get(n))break;if(st.mode==='map'&&!f&&kn(n.id)*T.k*T.k<7)continue;const big=n.id===f,r=n.r*z,s=big?17:Math.max(12,Math.min(20,9+r*.55)),x=X(n);let y=Y(n)+r+s*.95;if(x<-50||x>W+50||y<0||y>H+20)continue;
     ctx.font=s>=14?`${s*1.25}px ${SERIF}`:`${s}px ${SANS}`;const t=big?n.d.n:sf(n.d),w=ctx.measureText(t).width,bx=()=>[x-w/2-2,y-s*.8,x+w/2+2,y+s*.25],hit=b=>boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);let b=bx();
     if(!big&&hit(b)){y=Y(n)-r-s*.35;b=bx();if(hit(b))continue}boxes.push(b);ctx.lineWidth=3.5;ctx.strokeStyle='rgba(244,217,188,.9)';ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=INK;ctx.fillText(t,x,y);if(++drawn>220)break}
 }
-function pick(ev){const [x,y]=d3.pointer(ev,cv),z=Math.sqrt(T.k);let best=null,bd=1e9;for(const n of nodes){const d=Math.hypot(T.applyX(n.x)-x,T.applyY(n.y)-y);if(d<Math.max(n.r*z+4,12)&&d<bd){bd=d;best=n}}return best}
+function pick(ev){const [x,y]=d3.pointer(ev,cv),z=mapScale(),m=st.mode==='map'?5:12;let best=null,bd=1e9;for(const n of nodes){const d=Math.hypot(T.applyX(n.x)-x,T.applyY(n.y)-y);if(d<Math.max(n.r*z+(m<12?1:4),m)&&d<bd){bd=d;best=n}}return best}
 
 /* ---------- panels */
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`,btn=id=>`<button class="link" data-id="${id}">${esc(N.get(id).n)}</button>`;
@@ -91,21 +109,21 @@ const refLi=(e,who)=>`<li><small>${e.y} · ${e.k==='L'?'Lecture':'Banquet speech
 function panel(){
   const p=$('#panel'),n=N.get(st.sel);if(!n){p.hidden=true;return}
   const life=n.b?`${n.b<0?-n.b+' BC':n.b}–${n.d?(n.d<0?-n.d+' BC':n.d):''}`:'',by=D.edges.filter(e=>e.t===n.id&&vis(e)).sort((a,b)=>a.y-b.y),of=D.edges.filter(e=>e.s===n.id&&vis(e)).sort((a,b)=>!!b.qt-!!a.qt||N.get(a.t).n.localeCompare(N.get(b.t).n)),who=new Set(by.map(e=>e.s)).size;
-  let h=`<button class="close" aria-label="Close">×</button><h2 tabindex="-1">${esc(n.n)}</h2><p class="meta">${[life,n.t].filter(Boolean).join(' · ')}</p>`;
+  let h=`<button class="close" aria-label="Close">×</button><h2 tabindex="-1">${esc(n.n)}</h2><p class="meta">${[life,n.t,st.mode==='map'&&n.p?(n.pa?'Placed in '+esc(n.p)+', exact birthplace uncertain':'Born in '+esc(n.p)):''].filter(Boolean).join(' · ')}</p>`;
   h+=`<p>${n.y?`Nobel Prize in Literature, <a href="${esc(n.u)}" target="_blank" rel="noopener">${n.y}</a>. ${n.h.includes('L')?'Gave a lecture.':n.h?'No lecture on record, only a banquet speech.':'No lecture or usable speech on record.'}`:status(n)==='never'?'Alive after the prize began in 1901, but never received it.':'Died before the prize existed.'}</p>`;
-  if(n.sc!==undefined&&st.mode!=='references'){const s=D.sim.filter(e=>e.s===n.id||e.t===n.id).sort((a,b)=>b.v-a.v).slice(0,5);h+=`<h3>Most similar lectures</h3><ul class="refs">${s.map(e=>{const q=e.s===n.id?e.t:e.s;return `<li>${btn(q)} <small>${N.get(q).y}</small></li>`}).join('')}</ul>`}
+  if(n.sc!==undefined&&!people()){const s=D.sim.filter(e=>e.s===n.id||e.t===n.id).sort((a,b)=>b.v-a.v).slice(0,5);h+=`<h3>Most similar lectures</h3><ul class="refs">${s.map(e=>{const q=e.s===n.id?e.t:e.s;return `<li>${btn(q)} <small>${N.get(q).y}</small></li>`}).join('')}</ul>`}
   if(by.length)h+=`<h3>Named by ${plural(who,'laureate')}</h3><ul class="refs">${by.map(e=>refLi(e,e.s)).join('')}</ul>`;
   if(of.length)h+=`<h3>Names ${plural(new Set(of.map(e=>e.t)).size,'writer')}</h3><ul class="refs">${of.map(e=>refLi(e,e.t)).join('')}</ul>`;
   if(!by.length&&!of.length)h+='<p class="meta">No references in the years and texts shown.</p>';
   p.innerHTML=h;p.hidden=false;p.scrollTop=0;
 }
 function select(id,focus){if(id&&st.lau&&!N.get(id).y){st.lau=false;framed=false;refresh()}st.sel=id;st.hover=null;$('#tip').hidden=true;const h=id?'#'+id:' ';try{history.replaceState(null,'',id?h:location.pathname+location.search);}catch{}
-  if(id&&st.mode==='references'&&!adj.has(id))build();else if(id&&!adj.has(id)&&st.mode!=='list'){setMode('references');}
+  if(id&&(st.mode==='references'||st.mode==='map'&&kn(id))&&!adj.has(id))build();else if(id&&!adj.has(id)&&st.mode!=='list'){setMode('references');}
   panel();if(!framed||W<=760)fit();draw();if(focus&&id)$('#panel h2').focus()}
 function legend(){
   const L=$('#legend'),has=new Set(nodes.map(n=>keyOf(n.d))),it=st.mode==='list'?[]:scheme().filter(r=>st.by==='base'&&!st.lau||st.mode==='similarity'&&st.by==='base'||has.has(r[0]));if(st.group!==null&&!it.some(r=>r[0]===st.group))st.group=null;
-  L.innerHTML=it.map(([k,c,t])=>`<li><button data-k="${k}" aria-pressed="${st.group===k}"><i style="background:${c}"></i>${t}</button></li>`).join('')+(st.mode==='references'&&nodes.some(n=>n.d.y>st.year)?`<li><i style="border:2px solid ${st.by==='base'?WINE:INK}"></i>Named before winning</li>`:'')+(links.some(l=>l.mutual)?`<li><i class="ln" style="background:${BLUE}"></i>Laureates who name each other</li>`:'');
-  $('#caption').textContent=st.mode==='references'?'A line joins a laureate to each writer they name. A larger circle means more laureates name that writer.':
+  L.innerHTML=it.map(([k,c,t])=>`<li><button data-k="${k}" aria-pressed="${st.group===k}"><i style="background:${c}"></i>${t}</button></li>`).join('')+(people()&&nodes.some(n=>n.d.y>st.year)?`<li><i style="border:2px solid ${st.by==='base'?WINE:INK}"></i>Named before winning</li>`:'')+(links.some(l=>l.mutual)?`<li><i class="ln" style="background:${BLUE}"></i>Laureates who name each other</li>`:'');
+  $('#caption').textContent=st.mode==='map'?'Each circle is a writer named in a lecture or speech, placed at their birthplace. A larger circle means more laureates name that writer. Where places are crowded the circles spread out, so zoom in for closer positions.':st.mode==='references'?'A line joins a laureate to each writer they name. A larger circle means more laureates name that writer.':
     st.mode==='similarity'?'Graph of 63 lectures with edges informed by cosine similarity between lectures. A larger circle means more laureates name that writer. Groups are formed with the Leiden clustering algorithm. Red lines denote the most similar lectures from different regions or languages that are at least twenty years apart.':'';
 }
 function list(){
@@ -113,9 +131,9 @@ function list(){
   $('#list').innerHTML=`<table><thead><tr><th>Writer</th><th class="num">Laureates</th><th class="hidem">Region or language</th><th>Prize</th><th class="hidem">Named by</th></tr></thead><tbody>${r.map(n=>`<tr><td>${btn(n.id)}</td><td class="num">${kn(n.id)}</td><td class="hidem">${n.t}</td><td>${n.y||(status(n)==='never'?'Never':'Died before')}</td><td class="hidem">${[...K.get(n.id)].map(i=>esc(sf(N.get(i)))).join(', ')}</td></tr>`).join('')}</tbody></table>`;
 }
 function ui(){
-  $('#yl').textContent=`1901–${st.year}`;$('#yr').value=st.year;
+  $('#yl').textContent=`1901–${st.year}`;$('#yr').value=st.year;$('#once').checked=st.once;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
-  const L=st.mode==='list',R=st.mode==='references';$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=$('#region').hidden=!(L||R);$('main').classList.toggle('listing',L);$('#colorby').hidden=L;{const c=$('#lau'),S=st.mode==='similarity';c.checked=S||st.lau;c.disabled=S;$('#laur').title=S?'Every lecture here is by a laureate':''}$('#by').innerHTML=`<option value="base">${R?'Prize status':'Group'}</option><option value="year">Year of prize</option><option value="region">Region or language</option>`;$('#by').value=st.by;legend();if(L)list();if(st.sel)panel();
+  const L=st.mode==='list',R=people();$('#list').hidden=!L;cv.hidden=L;$('#caption').hidden=L;$('#legend').hidden=L;$('#opts').hidden=$('#region').hidden=!(L||R);$('main').classList.toggle('listing',L);$('main').classList.toggle('mapping',st.mode==='map');$('#colorby').hidden=L;{const c=$('#lau'),S=st.mode==='similarity';c.checked=S||st.lau;c.disabled=S;$('#laur').title=S?'Every lecture here is by a laureate':''}$('#by').innerHTML=`<option value="base">${R?'Prize status':'Group'}</option><option value="year">Year of prize</option><option value="region">Region or language</option>`;$('#by').value=st.by;legend();if(L)list();if(st.sel)panel();
 }
 function setMode(m){st.mode=m;st.group=null;if(m==='list'){sim?.stop();K=counts();ui()}else build()}
 const refresh=()=>st.mode==='list'?(K=counts(),ui()):build();
@@ -124,7 +142,7 @@ const refresh=()=>st.mode==='list'?(K=counts(),ui()):build();
 function size(){const b=$('main').getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;if(!framed)fit();draw()}
 d3.select(cv).call(zoom).on('dblclick.zoom',null);
 cv.addEventListener('pointermove',e=>{if(e.buttons)return;const n=pick(e),t=$('#tip');cv.style.cursor=n?'pointer':'grab';if((n?.id||null)!==st.hover){st.hover=n?.id||null;draw()}
-  if(n){const k=kn(n.id);t.textContent=n.d.n+(st.mode==='references'?(k?`, named by ${plural(k,'laureate')}`:n.d.y?`, laureate ${n.d.y}`:''):`, ${n.d.y}${k?`, named by ${plural(k,'laureate')}`:''}`);t.hidden=false;const [x,y]=d3.pointer(e,cv);t.style.left=Math.min(x+14,W-t.offsetWidth-6)+'px';t.style.top=Math.max(4,y-34)+'px'}else t.hidden=true});
+  if(n){const k=kn(n.id);t.textContent=n.d.n+(st.mode==='map'?`, ${n.d.p}, named by ${plural(k,'laureate')}`:st.mode==='references'?(k?`, named by ${plural(k,'laureate')}`:n.d.y?`, laureate ${n.d.y}`:''):`, ${n.d.y}${k?`, named by ${plural(k,'laureate')}`:''}`);t.hidden=false;const [x,y]=d3.pointer(e,cv);t.style.left=Math.min(x+14,W-t.offsetWidth-6)+'px';t.style.top=Math.max(4,y-34)+'px'}else t.hidden=true});
 cv.addEventListener('pointerleave',()=>{st.hover=null;$('#tip').hidden=true;draw()});
 cv.addEventListener('click',e=>{const n=pick(e);select(n?n.id:null)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){if(b.closest('#hits'))$('#q').value='';select(b.dataset.id,true)}else if(e.target.closest('.close'))select(null);else if(e.target.closest('.tabs button'))setMode(e.target.closest('button').dataset.mode);
@@ -145,7 +163,7 @@ $('#q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefaul
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sel&&e.target.id!=='q')select(null)});
 addEventListener('resize',size);
 /* start */
-const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(location.search).get('view');if(N.has(h0))st.sel=h0;if(['similarity','list'].includes(m0))st.mode=m0;
+const h0=decodeURIComponent(location.hash.slice(1)),m0=new URLSearchParams(location.search).get('view');if(N.has(h0))st.sel=h0;if(['similarity','map','list'].includes(m0))st.mode=m0;
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(N.has(h))select(h)});
 {const b=$('main').getBoundingClientRect();W=b.width;H=b.height}
 st.mode==='list'?setMode('list'):build();size();

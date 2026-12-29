@@ -9,6 +9,7 @@ k=lambda n:len(by[B[n]['id']]);la=[n for n in N.values() if n['y']];pr=[(s,t) fo
 top={n['n'] for n in N.values() if len(by[n['id']])>=11}
 T={
 'eight named by 11+':top=={'Fyodor Dostoevsky','William Shakespeare','Homer','Honoré de Balzac','Charles Dickens','Marcel Proust','Leo Tolstoy','Franz Kafka'},
+'everyone named has a place':all(n.get('p') and -180<=n['xy'][0]<=180 and -60<n['xy'][1]<84 for n in N.values() if by[n['id']]),
 'counts':[k(x) for x in('Marcel Proust','Leo Tolstoy','Franz Kafka','James Joyce','August Strindberg','Jorge Luis Borges','Virginia Woolf','Selma Lagerlöf','Thomas Mann','Albert Camus')]==[12,11,11,8,7,3,1,10,9,9],
 'no other never-winner above 6':all(len(by[n['id']])<=6 for n in N.values() if not n['y'] and (n['d'] or 9999)>1901 and n['n'] not in('Marcel Proust','Leo Tolstoy','Franz Kafka','James Joyce','August Strindberg')),
 'Böll first 1972':all(min(yr[s] for s in by[B[x]['id']])==1972 for x in('Marcel Proust','Franz Kafka')),

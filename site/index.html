@@ -11,7 +11,7 @@
 <p class="hero"><span>Visualizing</span> the <em>Nobel laureates</em> in literature <em>from</em> 1901–2026 <span>through graphs</span></p>
 <div class="bar">
   <div class="tabs" role="group" aria-label="View">
-    <button data-mode="references" aria-pressed="true">References</button><button data-mode="similarity" aria-pressed="false">Similarity</button><button data-mode="list" aria-pressed="false">All Writers</button>
+    <button data-mode="references" aria-pressed="true">References</button><button data-mode="similarity" aria-pressed="false">Similarity</button><button data-mode="map" aria-pressed="false">Map</button><button data-mode="list" aria-pressed="false">All Writers</button>
   </div>
   <label id="colorby">Color by <select id="by"></select></label>
   <div class="search"><label class="vh" for="q">Search for an author</label><input id="q" type="search" placeholder="Search for an author" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><ul id="hits" role="listbox" hidden></ul></div>
@@ -37,5 +37,5 @@
   <input id="yr" type="range" min="1901" max="2026" value="2026" aria-label="Show references up to this year">
   <output id="yl"></output>
 </footer>
-<script src="d3.min.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="d3.min.js"></script><script src="data.js"></script><script src="world.js"></script><script src="app.js"></script>
 </body></html>
